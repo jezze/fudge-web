@@ -395,21 +395,174 @@ p {
 
 /* Documentation */
 
-.docs {
+.doc-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px 72px;
+    padding-top: 56px;
+    padding-bottom: 96px;
+}
+
+.doc-nav {
+    flex: 1 1 200px;
+    max-width: 240px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding-top: 72px;
-    padding-bottom: 96px;
-    max-width: 760px;
+    gap: 12px;
 }
 
-.docs h1 {
-    font-size: 56px;
-    line-height: 1;
-    letter-spacing: -0.03em;
+.doc-nav ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
 }
 
-.docs p {
+.doc-nav a {
+    display: block;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--line-strong);
     color: var(--text-soft);
+    text-decoration: none;
+}
+
+.doc-nav a:hover {
+    color: var(--text);
+}
+
+.doc-nav a[aria-current="page"] {
+    border-left-color: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.doc-nav .number {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 6px;
+}
+
+.doc {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: 720px;
+}
+
+.doc h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 8px 0 24px;
+}
+
+.doc h2 {
+    font-size: 28px;
+    margin: 48px 0 16px;
+}
+
+.doc p,
+.doc li {
+    color: var(--text-soft);
+}
+
+.doc p,
+.doc ul,
+.doc ol {
+    margin: 0 0 16px;
+}
+
+.doc ul,
+.doc ol {
+    padding-left: 24px;
+}
+
+.doc li {
+    margin-bottom: 6px;
+}
+
+.doc strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.doc code {
+    font-size: 15px;
+    color: var(--accent-soft);
+}
+
+.doc a {
+    color: var(--accent-soft);
+}
+
+.doc a:hover {
+    color: var(--text);
+}
+
+.doc .lead {
+    font-size: 20px;
+    color: var(--text);
+}
+
+.doc-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.doc-pager a {
+    text-decoration: none;
+}
+
+.doc-pager .mono-label {
+    display: block;
+}
+
+.doc .chapters {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.chapters a {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    text-decoration: none;
+    color: var(--text);
+}
+
+.chapters a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.chapters .number {
+    font-family: var(--mono);
+    color: var(--accent-soft);
+}
+
+.chapters strong {
+    font-family: var(--display);
+    font-size: 20px;
+}
+
+.chapters span.summary {
+    display: block;
+    color: var(--text-soft);
+    font-size: 15px;
+    margin-top: 4px;
 }

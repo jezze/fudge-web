@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction — Fudge documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header wrap">
+<a class="logo" href="../">fudge</a>
+<nav class="site-nav" aria-label="Main">
+<a href="./">Documentation</a>
+</nav>
+</header>
+
+<div class="doc-layout wrap">
+
+<nav class="doc-nav" aria-label="Chapters">
+<p class="mono-label">Chapters</p>
+<ol>
+<li><a href="introduction.html" aria-current="page"><span class="number">01</span>Introduction</a></li>
+</ol>
+</nav>
+
+<main class="doc">
+<p class="mono-label">Chapter 1</p>
+<h1>Introduction</h1>
+
+<p class="lead">Fudge is a concurrent-focused operating system. Where most systems are built around files and function calls, Fudge is built around messages.</p>
+
+<p>This chapter explains what Fudge is, the ideas it is built on, and what to expect when you first use it. The later chapters go into each part in detail.</p>
+
+<h2>Everything is a message</h2>
+
+<p>Fudge follows the actor model closely. The kernel and every task in the system each have a mailbox, and they talk to each other by posting messages to those mailboxes. A task never reaches into another task or calls into it directly. It sends a message, and the other side handles it when it gets to it.</p>
+
+<p>A program reads its messages through a <strong>channel</strong>. For each type of message it cares about, it registers a callback, and Fudge runs that callback when a message of that type arrives. Messages that have no callback are simply dropped. A program can also take messages from its channel by hand when it needs to.</p>
+
+<p>This makes concurrency a natural part of every program. There is no main loop to write and no threads or locks to manage: several programs run side by side, each handling its own messages. Compared with the asynchronous programming models of file-centric operating systems, the code stays plain and sequential.</p>
+
+<h2>A kernel that stays out of the way</h2>
+
+<p>Fudge keeps as little state as possible inside the kernel, because state is where complexity hides. The kernel shares the machine between tasks and delivers their messages. Most other decisions are left to programs.</p>
+
+<ul>
+<li><strong>No dynamic memory in the kernel.</strong> The kernel's tables for tasks, mailboxes and messages are sized when Fudge is built. Nothing is allocated while it runs, so nothing fragments and nothing leaks.</li>
+<li><strong>Drivers do the basics.</strong> Drivers are loadable kernel modules, and they usually support only the most basic functions of their hardware. The higher-level logic lives in userspace.</li>
+<li><strong>Policy belongs to the user.</strong> There is rarely one best solution for every use case, so Fudge leaves room for you to do things differently.</li>
+</ul>
+
+<h2>Familiar, but not Unix</h2>
+
+<p>At the prompt, Fudge will feel familiar. There is a shell with pipes and redirection, and the tools you would expect: <code>ls</code>, <code>grep</code>, <code>head</code>, <code>tail</code>, <code>wc</code> and the <code>vi</code> editor. Fudge can read ext2 and FAT disks and talk to the network.</p>
+
+<p>Underneath, it is something else. There is no POSIX layer and no libc. Fudge is written in strict C89, and every program uses Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</p>
+
+<p>On top of that sits a graphical desktop with a window manager, Fudge's own web browser, and games such as DOOM and Prince of Persia.</p>
+
+<h2>No walls between tasks</h2>
+
+<p>Fudge does not separate tasks from each other with privileges. Any task can load or unload a kernel module, map any file, or send a message to any other task. This is by design: Fudge is a system to explore and to shape, and nothing is hidden from the programs you run on it.</p>
+
+<h2>Where it runs</h2>
+
+<p>Fudge runs on seven architectures: x86, x86_64, aarch64, ARM, riscv32, riscv64 and m68k. The easiest way to try it is in the QEMU emulator, using the <code>vmctrl</code> script that comes with the source. It also boots under UEFI on real hardware.</p>
+
+<h2>Where it is going</h2>
+
+<p>Fudge is not meant to stay a curiosity. The goal is an operating system you can use every day, for browsing, writing, chatting and playing, on real hardware across many platforms.</p>
+
+<h2>About this documentation</h2>
+
+<p>The chapters are written to be read in order, but each one also stands on its own. Fudge is open source under the MIT license, and its source is on <a href="https://github.com/jezze/fudge">GitHub</a>. When this documentation and the code disagree, the code is right.</p>
+
+<nav class="doc-pager" aria-label="Chapter navigation">
+<a href="./"><span class="mono-label">Back to</span>Contents</a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer wrap">
+<span>Fudge is MIT licensed.</span>
+<a href="https://github.com/jezze/fudge">github.com/jezze/fudge</a>
+</footer>
+
+</body>
+</html>
