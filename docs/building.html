@@ -58,19 +58,23 @@
 
 <h2>Build with Docker</h2>
 
-<p>This is the easiest way. The Fudge source comes with a <code>Dockerfile</code> that builds the cross compilers for every architecture and puts them on the <code>PATH</code>, so there is nothing to install apart from Docker itself.</p>
+<p>This is the easiest way. There is a ready-made Docker image with the cross compilers for every architecture already on the <code>PATH</code>, so there is nothing to install apart from Docker itself.</p>
 
-<h3>1. Build the toolchain image</h3>
+<h3>1. Get the toolchain image</h3>
 
-<p>Run this once, from the top of the source tree. Building all seven cross compilers takes a while, but Docker caches the result, so later builds are instant.</p>
+<p>Download the prebuilt image:</p>
 
-<pre class="code shell"><code><span class="p">$</span> docker build -t fudge-toolchains .</code></pre>
+<pre class="code shell"><code><span class="p">$</span> docker pull ghcr.io/jezze/fudge-toolchains</code></pre>
+
+<p>If you would rather build it yourself, the Fudge source comes with the <code>Dockerfile</code> it is made from. Run this from the top of the source tree; building all seven cross compilers takes a while, but Docker caches the result:</p>
+
+<pre class="code shell"><code><span class="p">$</span> docker build -t ghcr.io/jezze/fudge-toolchains .</code></pre>
 
 <h3>2. Start a container</h3>
 
 <p>This starts a shell inside the image, with your source tree mounted at <code>/src</code>:</p>
 
-<pre class="code shell"><code><span class="p">$</span> docker run --rm -it -v &quot;$PWD&quot;:/src -w /src fudge-toolchains</code></pre>
+<pre class="code shell"><code><span class="p">$</span> docker run --rm -it -v &quot;$PWD&quot;:/src -w /src ghcr.io/jezze/fudge-toolchains</code></pre>
 
 <p>Files the build creates will belong to root. To keep them owned by you, add <code>--user "$(id -u):$(id -g)"</code> after <code>-it</code>.</p>
 
