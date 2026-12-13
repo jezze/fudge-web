@@ -660,3 +660,70 @@ p {
 .doc:has(#t-m68k:checked) [data-target]:not([data-target="m68k"]) {
     display: none;
 }
+
+/* Programs */
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+}
+
+.program-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.program-table th,
+.program-table td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+}
+
+.program-table th {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.program-table td {
+    color: var(--text-soft);
+}
+
+.program-table td:first-child a {
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.program {
+    scroll-margin-top: 24px;
+}
+
+.program-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.program-meta div {
+    display: flex;
+    gap: 8px;
+}
+
+.program-meta dt {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 2px;
+}
+
+.program-meta dd {
+    margin: 0;
+    color: var(--text);
+}
