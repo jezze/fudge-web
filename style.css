@@ -566,3 +566,97 @@ p {
     font-size: 15px;
     margin-top: 4px;
 }
+
+.doc h3 {
+    font-size: 20px;
+    margin: 32px 0 12px;
+}
+
+.doc .code {
+    margin: 0 0 16px;
+}
+
+.doc pre code {
+    font-size: inherit;
+    color: inherit;
+}
+
+.code .p {
+    color: var(--text-muted);
+    user-select: none;
+}
+
+/* Build target picker */
+
+.target-picker {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 32px 0 8px;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.target-picker legend {
+    float: left;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.target-options {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.target-options input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.target-options label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-soft);
+    cursor: pointer;
+}
+
+.target-options label:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+}
+
+.target-options input:checked + label {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
+.target-options input:focus-visible + label {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 2px;
+}
+
+.doc .picker-note {
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.doc:has(#t-x86:checked) [data-target]:not([data-target="x86"]),
+.doc:has(#t-x86_64:checked) [data-target]:not([data-target="x86_64"]),
+.doc:has(#t-aarch64:checked) [data-target]:not([data-target="aarch64"]),
+.doc:has(#t-arm:checked) [data-target]:not([data-target="arm"]),
+.doc:has(#t-riscv32:checked) [data-target]:not([data-target="riscv32"]),
+.doc:has(#t-riscv64:checked) [data-target]:not([data-target="riscv64"]),
+.doc:has(#t-m68k:checked) [data-target]:not([data-target="m68k"]) {
+    display: none;
+}

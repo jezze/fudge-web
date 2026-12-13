@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Fudge — Fudge documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header wrap">
+<a class="logo" href="../">fudge</a>
+<nav class="site-nav" aria-label="Main">
+<a href="./">Documentation</a>
+</nav>
+</header>
+
+<div class="doc-layout wrap">
+
+<nav class="doc-nav" aria-label="Chapters">
+<p class="mono-label">Chapters</p>
+<ol>
+<li><a href="introduction.html"><span class="number">01</span>Introduction</a></li>
+<li><a href="building.html" aria-current="page"><span class="number">02</span>Building Fudge</a></li>
+</ol>
+</nav>
+
+<main class="doc">
+<p class="mono-label">Chapter 2</p>
+<h1>Building Fudge</h1>
+
+<p class="lead">Fudge is always built with a cross compiler for its target. You can get one ready-made with Docker, or build your own.</p>
+
+<p>The build gives you two files in the top of the source tree: the kernel, called <code>fudge</code>, and a ramdisk, <code>fudge.cpio</code>. This chapter shows how to build them and start them in the QEMU emulator.</p>
+
+<fieldset class="target-picker">
+<legend class="mono-label">Build target</legend>
+<div class="target-options">
+<input type="radio" name="target" id="t-x86" value="x86"><label for="t-x86">x86</label>
+<input type="radio" name="target" id="t-x86_64" value="x86_64" checked><label for="t-x86_64">x86_64</label>
+<input type="radio" name="target" id="t-aarch64" value="aarch64"><label for="t-aarch64">aarch64</label>
+<input type="radio" name="target" id="t-arm" value="arm"><label for="t-arm">ARM</label>
+<input type="radio" name="target" id="t-riscv32" value="riscv32"><label for="t-riscv32">riscv32</label>
+<input type="radio" name="target" id="t-riscv64" value="riscv64"><label for="t-riscv64">riscv64</label>
+<input type="radio" name="target" id="t-m68k" value="m68k"><label for="t-m68k">m68k</label>
+</div>
+</fieldset>
+
+<p class="picker-note">Every command in this chapter follows the target you choose here.</p>
+
+<h2>Get the source</h2>
+
+<pre class="code shell"><code><span class="p">$</span> git clone https://github.com/jezze/fudge.git
+<span class="p">$</span> cd fudge</code></pre>
+
+<h2>Build with Docker</h2>
+
+<p>This is the easiest way. The Fudge source comes with a <code>Dockerfile</code> that builds the cross compilers for every architecture and puts them on the <code>PATH</code>, so there is nothing to install apart from Docker itself.</p>
+
+<h3>1. Build the toolchain image</h3>
+
+<p>Run this once, from the top of the source tree. Building all seven cross compilers takes a while, but Docker caches the result, so later builds are instant.</p>
+
+<pre class="code shell"><code><span class="p">$</span> docker build -t fudge-toolchains .</code></pre>
+
+<h3>2. Start a container</h3>
+
+<p>This starts a shell inside the image, with your source tree mounted at <code>/src</code>:</p>
+
+<pre class="code shell"><code><span class="p">$</span> docker run --rm -it -v &quot;$PWD&quot;:/src -w /src fudge-toolchains</code></pre>
+
+<p>Files the build creates will belong to root. To keep them owned by you, add <code>--user "$(id -u):$(id -g)"</code> after <code>-it</code>.</p>
+
+<h3>3. Build Fudge</h3>
+
+<p>Inside the container, choose the configuration for your target, then build:</p>
+
+<pre class="code shell" data-target="x86"><code><span class="p">$</span> make x86-mboot
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="x86_64"><code><span class="p">$</span> make x86_64-mboot2
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="aarch64"><code><span class="p">$</span> make aarch64-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="arm"><code><span class="p">$</span> make arm-integratorcp
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="riscv32"><code><span class="p">$</span> make riscv32-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="riscv64"><code><span class="p">$</span> make riscv64-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="m68k"><code><span class="p">$</span> make m68k-m68kvirt
+<span class="p">$</span> make</code></pre>
+
+<p>That's it. Leave the container with <code>exit</code> and skip ahead to <a href="#run">Run it in QEMU</a>.</p>
+
+<h2>Build with your own cross compiler</h2>
+
+<p>If you would rather not use Docker, you can build the cross compiler yourself with <a href="https://crosstool-ng.github.io/">crosstool-ng</a>, a tool that automates the whole process.</p>
+
+<h3>1. Install crosstool-ng</h3>
+
+<p>The recommended version is 1.29.0.</p>
+
+<pre class="code shell"><code><span class="p">$</span> wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.29.0.tar.bz2
+<span class="p">$</span> tar xjf crosstool-ng-1.29.0.tar.bz2
+<span class="p">$</span> cd crosstool-ng-1.29.0
+<span class="p">$</span> ./configure
+<span class="p">$</span> make
+<span class="p">$</span> sudo make install</code></pre>
+
+<h3>2. Configure the toolchain</h3>
+
+<p>Create a folder for the toolchain and start the configuration tool:</p>
+
+<pre class="code shell" data-target="x86"><code><span class="p">$</span> mkdir -p ~/temp/i386-unknown-elf
+<span class="p">$</span> cd ~/temp/i386-unknown-elf
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+<pre class="code shell" data-target="x86_64"><code><span class="p">$</span> mkdir -p ~/temp/x86_64-unknown-elf
+<span class="p">$</span> cd ~/temp/x86_64-unknown-elf
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+<pre class="code shell" data-target="aarch64"><code><span class="p">$</span> mkdir -p ~/temp/aarch64-unknown-elf
+<span class="p">$</span> cd ~/temp/aarch64-unknown-elf
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+<pre class="code shell" data-target="arm"><code><span class="p">$</span> mkdir -p ~/temp/arm-unknown-eabi
+<span class="p">$</span> cd ~/temp/arm-unknown-eabi
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+<pre class="code shell" data-target="riscv32"><code><span class="p">$</span> mkdir -p ~/temp/riscv32-unknown-elf
+<span class="p">$</span> cd ~/temp/riscv32-unknown-elf
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+<pre class="code shell" data-target="riscv64"><code><span class="p">$</span> mkdir -p ~/temp/riscv64-unknown-elf
+<span class="p">$</span> cd ~/temp/riscv64-unknown-elf
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+<pre class="code shell" data-target="m68k"><code><span class="p">$</span> mkdir -p ~/temp/m68k-unknown-elf
+<span class="p">$</span> cd ~/temp/m68k-unknown-elf
+<span class="p">$</span> ct-ng menuconfig</code></pre>
+
+<p>Choose these settings, then exit and save when asked:</p>
+
+<pre class="code" data-target="x86"><code>Target options → Target Architecture → x86
+Target options → Bitness → 32-bit
+Operating System → Target OS → bare-metal</code></pre>
+<pre class="code" data-target="x86_64"><code>Target options → Target Architecture → x86
+Target options → Bitness → 64-bit
+Operating System → Target OS → bare-metal</code></pre>
+<pre class="code" data-target="aarch64"><code>Target options → Target Architecture → arm
+Target options → Bitness → 64-bit
+Operating System → Target OS → bare-metal</code></pre>
+<pre class="code" data-target="arm"><code>Target options → Target Architecture → arm
+Operating System → Target OS → bare-metal</code></pre>
+<pre class="code" data-target="riscv32"><code>Target options → Target Architecture → riscv
+Target options → Bitness → 32-bit
+Operating System → Target OS → bare-metal</code></pre>
+<pre class="code" data-target="riscv64"><code>Target options → Target Architecture → riscv
+Target options → Bitness → 64-bit
+Operating System → Target OS → bare-metal</code></pre>
+<pre class="code" data-target="m68k"><code>Target options → Target Architecture → m68k
+Operating System → Target OS → bare-metal</code></pre>
+
+<p>The tool names the toolchain from these settings. It must come out as <span data-target="x86"><code>i386-unknown-elf</code></span><span data-target="x86_64"><code>x86_64-unknown-elf</code></span><span data-target="aarch64"><code>aarch64-unknown-elf</code></span><span data-target="arm"><code>arm-unknown-eabi</code></span><span data-target="riscv32"><code>riscv32-unknown-elf</code></span><span data-target="riscv64"><code>riscv64-unknown-elf</code></span><span data-target="m68k"><code>m68k-unknown-elf</code></span>, since that is the name the Fudge build looks for.</p>
+
+<h3>3. Build the toolchain</h3>
+
+<pre class="code shell"><code><span class="p">$</span> ct-ng build</code></pre>
+
+<p>This usually takes 10 to 15 minutes. The toolchain is installed in <span data-target="x86"><code>~/x-tools/i386-unknown-elf/</code></span><span data-target="x86_64"><code>~/x-tools/x86_64-unknown-elf/</code></span><span data-target="aarch64"><code>~/x-tools/aarch64-unknown-elf/</code></span><span data-target="arm"><code>~/x-tools/arm-unknown-eabi/</code></span><span data-target="riscv32"><code>~/x-tools/riscv32-unknown-elf/</code></span><span data-target="riscv64"><code>~/x-tools/riscv64-unknown-elf/</code></span><span data-target="m68k"><code>~/x-tools/m68k-unknown-elf/</code></span>.</p>
+
+<h3>4. Add it to your PATH</h3>
+
+<pre class="code shell" data-target="x86"><code><span class="p">$</span> export PATH=~/x-tools/i386-unknown-elf/bin:$PATH</code></pre>
+<pre class="code shell" data-target="x86_64"><code><span class="p">$</span> export PATH=~/x-tools/x86_64-unknown-elf/bin:$PATH</code></pre>
+<pre class="code shell" data-target="aarch64"><code><span class="p">$</span> export PATH=~/x-tools/aarch64-unknown-elf/bin:$PATH</code></pre>
+<pre class="code shell" data-target="arm"><code><span class="p">$</span> export PATH=~/x-tools/arm-unknown-eabi/bin:$PATH</code></pre>
+<pre class="code shell" data-target="riscv32"><code><span class="p">$</span> export PATH=~/x-tools/riscv32-unknown-elf/bin:$PATH</code></pre>
+<pre class="code shell" data-target="riscv64"><code><span class="p">$</span> export PATH=~/x-tools/riscv64-unknown-elf/bin:$PATH</code></pre>
+<pre class="code shell" data-target="m68k"><code><span class="p">$</span> export PATH=~/x-tools/m68k-unknown-elf/bin:$PATH</code></pre>
+
+<p>This only lasts for the current terminal session, so you will need to run it again later.</p>
+
+<h3>5. Build Fudge</h3>
+
+<p>Back in the Fudge source tree, choose the configuration for your target, then build:</p>
+
+<pre class="code shell" data-target="x86"><code><span class="p">$</span> make x86-mboot
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="x86_64"><code><span class="p">$</span> make x86_64-mboot2
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="aarch64"><code><span class="p">$</span> make aarch64-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="arm"><code><span class="p">$</span> make arm-integratorcp
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="riscv32"><code><span class="p">$</span> make riscv32-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="riscv64"><code><span class="p">$</span> make riscv64-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="m68k"><code><span class="p">$</span> make m68k-m68kvirt
+<span class="p">$</span> make</code></pre>
+
+<h2>Switching targets</h2>
+
+<p>The configuration you choose is saved in <code>mk/config.mk</code>, so a plain <code>make</code> keeps building the same target. Before you switch to another one, remove the old build:</p>
+
+<pre class="code shell" data-target="x86"><code><span class="p">$</span> make clean
+<span class="p">$</span> make x86-mboot
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="x86_64"><code><span class="p">$</span> make clean
+<span class="p">$</span> make x86_64-mboot2
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="aarch64"><code><span class="p">$</span> make clean
+<span class="p">$</span> make aarch64-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="arm"><code><span class="p">$</span> make clean
+<span class="p">$</span> make arm-integratorcp
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="riscv32"><code><span class="p">$</span> make clean
+<span class="p">$</span> make riscv32-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="riscv64"><code><span class="p">$</span> make clean
+<span class="p">$</span> make riscv64-virt
+<span class="p">$</span> make</code></pre>
+<pre class="code shell" data-target="m68k"><code><span class="p">$</span> make clean
+<span class="p">$</span> make m68k-m68kvirt
+<span class="p">$</span> make</code></pre>
+
+<p><code>make help</code> lists every configuration.</p>
+
+<h2 id="run">Run it in QEMU</h2>
+
+<p>Fudge comes with a script called <code>vmctrl</code> that starts it in QEMU. Run it on your own machine, from the top of the source tree, with QEMU installed:</p>
+
+<pre class="code shell" data-target="x86"><code><span class="p">$</span> ./vmctrl run</code></pre>
+<pre class="code shell" data-target="x86_64"><code><span class="p">$</span> make fudge.iso
+<span class="p">$</span> ./vmctrl run -x x86_64 -i fudge.iso</code></pre>
+<pre class="code shell" data-target="aarch64"><code><span class="p">$</span> ./vmctrl run -x aarch64</code></pre>
+<pre class="code shell" data-target="arm"><code><span class="p">$</span> ./vmctrl run -x arm</code></pre>
+<pre class="code shell" data-target="riscv32"><code><span class="p">$</span> ./vmctrl run -x riscv32</code></pre>
+<pre class="code shell" data-target="riscv64"><code><span class="p">$</span> ./vmctrl run -x riscv64</code></pre>
+<pre class="code shell" data-target="m68k"><code><span class="p">$</span> ./vmctrl run -x m68k</code></pre>
+
+<p data-target="x86">QEMU loads the kernel and ramdisk directly. There is also an <code>x86-mboot2</code> configuration for multiboot2, which boots under UEFI as well; QEMU can only start it from a disk image or an ISO, the same way as x86_64 below.</p>
+<p data-target="x86_64">QEMU can not load a 64-bit kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than in the Docker container, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
+<p data-target="aarch64">This runs QEMU's virt machine. QEMU's window shows the desktop, and the shell and kernel messages are on the serial port.</p>
+<p data-target="arm">This runs the Integrator/CP board. The shell is in your terminal, and kernel messages go to the second serial port in QEMU's window.</p>
+<p data-target="riscv32">If QEMU says it can not find the RISC-V BIOS, your distribution left out <code>opensbi-riscv32-generic-fw_dynamic.bin</code>. Take it from <code>pc-bios/</code> in QEMU's source for your version and put it in QEMU's data directory, usually <code>/usr/share/qemu</code>.</p>
+<p data-target="riscv64">This runs QEMU's virt machine. QEMU's window shows the desktop, and the shell and kernel messages share the serial port.</p>
+<p data-target="m68k">This runs QEMU's m68k virt machine, a 68040. There is also an <code>m68k-amiga</code> configuration that builds a loader you can start from AmigaOS; see <code>README.m68k.md</code>.</p>
+
+<p>To give Fudge a network connection, add <code>-N</code>. <code>./vmctrl help</code> lists every other option.</p>
+
+<nav class="doc-pager" aria-label="Chapter navigation">
+<a href="introduction.html"><span class="mono-label">Previous</span>Introduction</a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer wrap">
+<span>Fudge is MIT licensed.</span>
+<a href="https://github.com/jezze/fudge">github.com/jezze/fudge</a>
+</footer>
+
+</body>
+</html>
