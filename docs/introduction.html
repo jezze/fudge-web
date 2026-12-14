@@ -98,6 +98,21 @@
           <li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
         </ul>
 
+        <h2 id="inspirations">Inspirations</h2>
+
+        <p>Fudge goes its own way, but it stands on the shoulders of the systems that came before it. These are the ideas it has borrowed, and where they come from.</p>
+
+        <ul>
+          <li><strong>Erlang: the actor model.</strong> Erlang's processes never touch each other's state. Each one has a mailbox, and they talk only by sending each other messages. Fudge's tasks work the same way.</li>
+          <li><strong>AmigaOS: message ports.</strong> On the Amiga, tasks send messages to each other's ports and wait for the replies. Fudge's mailboxes follow the same pattern.</li>
+          <li><strong>BeOS and Haiku: messages handled by type.</strong> Every message carries a type, and a program hands each one to the handler it has set up for that type. A Fudge program does the same when it binds a callback to a message type on its channel.</li>
+          <li><strong>QNX and MINIX 3: a system built from messages.</strong> The parts of the system run as separate programs that cooperate only by passing messages to each other.</li>
+          <li><strong>Plan 9: services and 9P.</strong> Much of Fudge is made of services, ordinary programs that answer requests: the file systems, the configuration, sound and networking. Fudge also speaks 9P, Plan 9's file protocol, and <code>p9psrv</code> can show the files of a 9P server on the network as a volume.</li>
+          <li><strong>AmigaOS, CP/M, MS-DOS and OpenVMS: volumes.</strong> Instead of mounting everything into one tree, a path names its volume first. Fudge writes <code>initrd:bin/ls</code> much as AmigaOS writes <code>SYS:C/Dir</code>, MS-DOS writes <code>C:\DOS\EDIT.COM</code> and OpenVMS writes <code>DKA0:[USER]NOTES.TXT</code>. AmigaOS is the closest match: like Fudge, it separates directories with slashes after the colon.</li>
+          <li><strong>Linux: loadable modules.</strong> Drivers are built as modules that are linked into the running kernel when they are needed, and unloaded again when they are not. Linux did not invent the idea, as SunOS and the BSDs had loadable modules first, but Fudge's version follows Linux, down to the <code>.ko</code> file names.</li>
+          <li><strong>Unix: the shell and pipes.</strong> Small commands that each do one job, joined together with pipes at the shell prompt.</li>
+        </ul>
+
         <h2>Where it runs</h2>
 
         <p>Fudge runs on seven architectures: x86, x86_64, aarch64, arm, riscv32, riscv64 and m68k. The easiest way to try it is in the QEMU emulator, as <a href="install.html">Install and run</a> shows. It also boots under UEFI on real hardware.</p>
