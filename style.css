@@ -149,10 +149,13 @@ p {
     color: var(--bg);
 }
 
+/* Buttons keep their colours on hover; the general link hover would otherwise recolour their text. */
+.button:hover {
+    color: var(--text);
+}
+
 .button-primary:hover {
     color: var(--bg);
-    background: var(--accent-soft);
-    border-color: var(--accent-soft);
 }
 
 .button-quiet {
@@ -648,11 +651,6 @@ p {
     font-size: 14px;
     color: var(--text-soft);
     cursor: pointer;
-}
-
-.target-options label:hover {
-    color: var(--text);
-    border-color: var(--text-muted);
 }
 
 .target-options input:checked + label {
