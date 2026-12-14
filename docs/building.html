@@ -96,38 +96,48 @@
 
 <pre class="code shell"><code><span class="p">$</span> docker build -t ghcr.io/jezze/fudge-toolchains .</code></pre>
 
-<h3>2. Start a container</h3>
+<h3>2. Build Fudge</h3>
 
-<p>This starts a shell inside the image, with your source tree mounted at <code>/src</code>:</p>
+<p>From the top of the source tree, run the build inside the image. This mounts your source tree at <code>/src</code>, chooses your target and builds it:</p>
 
-<pre class="code shell"><code><span class="p">$</span> docker run --rm -it -v &quot;$PWD&quot;:/src -w /src ghcr.io/jezze/fudge-toolchains</code></pre>
+<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make x86-mboot &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make x86-mboot2 &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make x86_64-mboot2 &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make aarch64-virt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make arm-integratorcp &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make riscv32-virt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make riscv64-virt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make m68k-m68kvirt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make m68k-amiga &amp;&amp; make&quot;</code></pre>
 
-<p>Files the build creates will belong to root. To keep them owned by you, add <code>--user "$(id -u):$(id -g)"</code> after <code>-it</code>.</p>
-
-<h3>3. Build Fudge</h3>
-
-<p>Inside the container, choose your target, then build:</p>
-
-<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> make x86-mboot
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> make x86-mboot2
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> make x86_64-mboot2
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> make aarch64-virt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> make arm-integratorcp
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> make riscv32-virt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> make riscv64-virt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> make m68k-m68kvirt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> make m68k-amiga
-<span class="p">$</span> make</code></pre>
-
-<p>That's it. Leave the container with <code>exit</code> and skip ahead to <a href="#run">Run it</a>.</p>
+<p>The <code>--user</code> option runs the build as you, so the files it creates belong to you and not to root. When it finishes, the container is removed and the kernel and ramdisk are in your source tree. Skip ahead to <a href="#run">Run it</a>.</p>
 
 <h2>Build with your own cross compiler</h2>
 
@@ -287,6 +297,45 @@ EOF
 <span class="p">$</span> make m68k-amiga
 <span class="p">$</span> make</code></pre>
 
+<p>With Docker, run the same steps in one go:</p>
+
+<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make x86-mboot &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make x86-mboot2 &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make x86_64-mboot2 &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make aarch64-virt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make arm-integratorcp &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make riscv32-virt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make riscv64-virt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make m68k-m68kvirt &amp;&amp; make&quot;</code></pre>
+<pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
+    --user &quot;$(id -u):$(id -g)&quot; \
+    ghcr.io/jezze/fudge-toolchains \
+    sh -c &quot;make clean &amp;&amp; make m68k-amiga &amp;&amp; make&quot;</code></pre>
+
 <p><code>make help</code> lists every target.</p>
 
 <h2 id="run">Run it</h2>
@@ -305,8 +354,8 @@ EOF
 <pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> ./vmctrl run -x m68k</code></pre>
 
 <p data-target="x86-mboot">QEMU loads the kernel and ramdisk directly.</p>
-<p data-target="x86-mboot2">QEMU can not load a multiboot2 kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than in the Docker container, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
-<p data-target="x86_64-mboot2">QEMU can not load a 64-bit kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than in the Docker container, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
+<p data-target="x86-mboot2">QEMU can not load a multiboot2 kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than with Docker, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
+<p data-target="x86_64-mboot2">QEMU can not load a 64-bit kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than with Docker, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
 <p data-target="aarch64-virt">QEMU's window shows the desktop, and the shell and kernel messages are on the serial port.</p>
 <p data-target="arm-integratorcp">The shell is in your terminal, and kernel messages go to the second serial port in QEMU's window.</p>
 <p data-target="riscv32-virt">If QEMU says it can not find the RISC-V BIOS, your distribution left out <code>opensbi-riscv32-generic-fw_dynamic.bin</code>. Take it from <code>pc-bios/</code> in QEMU's source for your version and put it in QEMU's data directory, usually <code>/usr/share/qemu</code>.</p>
