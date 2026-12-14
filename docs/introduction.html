@@ -60,33 +60,16 @@
 
 <p>A task can hold only a few pages at once, so one busy program cannot drain the pool. If no page is free, the task waits until one is given back. When a task exits, the pages it owned return to the pool.</p>
 
-<h2>A kernel that stays out of the way</h2>
-
-<p>Fudge keeps as little state as possible inside the kernel, because state is where complexity hides. The kernel shares the machine between tasks and delivers their messages. Most other decisions are left to programs.</p>
-
-<ul>
-<li><strong>No dynamic memory in the kernel.</strong> The kernel's tables for tasks, mailboxes and messages are sized when Fudge is built. Nothing is allocated while it runs, so nothing fragments and nothing leaks.</li>
-<li><strong>Drivers do the basics.</strong> Drivers are loadable kernel modules, and they usually support only the most basic functions of their hardware. The higher-level logic lives in userspace.</li>
-<li><strong>Policy belongs to the user.</strong> There is rarely one best solution for every use case, so Fudge leaves room for you to do things differently.</li>
-</ul>
-
-<h2>Familiar, but not Unix</h2>
-
-<p>At the prompt, Fudge will feel familiar. There is a shell with pipes and redirection, and the tools you would expect: <code>ls</code>, <code>grep</code>, <code>head</code>, <code>tail</code>, <code>wc</code> and the <code>vi</code> editor. Fudge can read ext2 and FAT disks and talk to the network.</p>
-
-<p>Underneath, it is something else. There is no POSIX layer and no libc. Fudge is written in strict C89, and every program uses Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</p>
-
-<p>On top of that sits a graphical desktop with a window manager, Fudge's own web browser, and games such as DOOM and Prince of Persia.</p>
-
 <h2>Notable differences to the Unix family</h2>
 
-<p>If you know Linux, BSD or macOS, most of Fudge will make sense quickly. These are the places where it works differently, and where habits from Unix will lead you astray.</p>
+<p>If you know Linux, BSD or macOS, Fudge will feel familiar at the prompt. There is a shell with pipes and redirection, and tools such as <code>ls</code>, <code>grep</code>, <code>tail</code> and the <code>vi</code> editor. Underneath, it works differently, and these are the places where habits from Unix will lead you astray.</p>
 
 <ul>
+<li><strong>No POSIX and no libc.</strong> Fudge is written in strict C89, and every program is built on Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</li>
 <li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights.</li>
 <li><strong>File permissions are ignored.</strong> A file has a name, a type and a size, and nothing more. There are no read, write or execute bits and no owners, so any task can read, write or run any file.</li>
 <li><strong>Options and paths are kept apart.</strong> Every word that starts with <code>-</code> is an option, and it always takes a value, as in <code>tail -n 2</code>. Every word without a <code>-</code> is a file path. There are no single-letter flags to bundle together and no <code>--</code> to end them. An option can be shortened as long as it stays unambiguous, and <code>-help</code> lists the options a program understands.</li>
-<li><strong>No malloc.</strong> Fudge has no general-purpose heap. Dynamic memory comes from <strong>memsrv</strong>, a small memory server inside the kernel, explained below.</li>
+<li><strong>No malloc.</strong> Fudge has no general-purpose heap. Dynamic memory comes from <strong>memsrv</strong>, a small memory server inside the kernel, explained below. The kernel allocates nothing for itself either: its tables for tasks, mailboxes and messages are sized when Fudge is built, so nothing in it can fragment or leak.</li>
 <li><strong>Paths start with a service.</strong> There is no single tree rooted at <code>/</code> and no mounting. Every path begins with the service that holds the file, such as <code>initrd:bin/ls</code> or <code>mem:background</code>.</li>
 <li><strong>No fork and exec.</strong> A program is started by spawning it as a new task. Nothing is copied from the task that started it.</li>
 <li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
