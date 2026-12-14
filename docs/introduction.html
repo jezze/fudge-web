@@ -40,7 +40,7 @@
 
 <h2>Everything is a message</h2>
 
-<p>Fudge follows the actor model closely. The kernel and every task in the system each have a mailbox, and they talk to each other by posting messages to those mailboxes. A task never reaches into another task or calls into it directly. It sends a message, and the other side handles it when it gets to it.</p>
+<p>Fudge follows the actor model closely. Every task in the system has a mailbox, and tasks talk to each other by posting messages to those mailboxes. A task never reaches into another task or calls into it directly. It sends a message, and the other side handles it when it gets to it.</p>
 
 <p>A program reads its messages through a <strong>channel</strong>. For each type of message it cares about, it registers a callback, and Fudge runs that callback when a message of that type arrives. Messages that have no callback are simply dropped. A program can also take messages from its channel by hand when it needs to.</p>
 
