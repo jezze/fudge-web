@@ -586,6 +586,14 @@ p {
     user-select: none;
 }
 
+/* Install picker */
+
+.doc:has(#pc-x86_64-mboot2:checked) [data-pc]:not([data-pc~="x86_64-mboot2"]),
+.doc:has(#pc-x86-mboot2:checked) [data-pc]:not([data-pc~="x86-mboot2"]),
+.doc:has(#pc-x86-mboot:checked) [data-pc]:not([data-pc~="x86-mboot"]) {
+    display: none;
+}
+
 /* Build target picker */
 
 .picker {
