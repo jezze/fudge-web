@@ -89,7 +89,7 @@
 
 <ul>
 <li><strong>No POSIX and no libc.</strong> Fudge is written in strict C89, and every program is built on Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</li>
-<li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights.</li>
+<li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights: any task can load or unload a kernel module, map any file, or send a message to any other task. This is by design. Fudge is a system to explore and to shape, and nothing is hidden from the programs you run on it.</li>
 <li><strong>File permissions are ignored.</strong> A file has a name, a type and a size, and nothing more. There are no read, write or execute bits and no owners, so any task can read, write or run any file.</li>
 <li><strong>Options and paths are kept apart.</strong> Every word that starts with <code>-</code> is an option, and it always takes a value, as in <code>tail -n 2</code>. Every word without a <code>-</code> is a file path. There are no single-letter flags to bundle together and no <code>--</code> to end them. An option can be shortened as long as it stays unambiguous, and <code>-help</code> lists the options a program understands.</li>
 <li><strong>No malloc and no shared libraries.</strong> There is no heap, and every program is linked statically. <a href="#memory">Memory</a> above explains what Fudge does instead.</li>
@@ -97,10 +97,6 @@
 <li><strong>No fork and exec.</strong> A program is started by spawning it as a new task. Nothing is copied from the task that started it.</li>
 <li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
 </ul>
-
-<h2>No walls between tasks</h2>
-
-<p>Fudge does not separate tasks from each other with privileges. Any task can load or unload a kernel module, map any file, or send a message to any other task. This is by design: Fudge is a system to explore and to shape, and nothing is hidden from the programs you run on it.</p>
 
 <h2>Where it runs</h2>
 
