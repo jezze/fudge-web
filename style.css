@@ -1,13 +1,12 @@
 /* Fudge website */
 
 :root {
-    --bg: #141414;
-    --band: #181818;
-    --surface: #202020;
-    --line: #404040;
-    --text: #e0e0e0;
-    --text-soft: #b0b0c0;
-    --text-muted: #809090;
+    --bg: #141418;
+    --band: #18181c;
+    --line: #404044;
+    --text: #e0e0e4;
+    --text-soft: #b0b0c4;
+    --text-muted: #809094;
     --accent: #e08060;
     --code: #80c0f0;
     --max: 1120px;
@@ -555,7 +554,7 @@ p {
     gap: 16px;
     align-items: baseline;
     padding: 20px 24px;
-    background: var(--surface);
+    background: var(--band);
     border: 1px solid var(--line);
     color: var(--text);
 }
