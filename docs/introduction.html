@@ -38,7 +38,7 @@
 
 <p>This chapter explains what Fudge is, the ideas it is built on, and what to expect when you first use it. The later chapters go into each part in detail.</p>
 
-<h2>Everything is a message</h2>
+<h2 id="messages">Everything is a message</h2>
 
 <p>Fudge follows the actor model closely. Every task in the system has a mailbox, and tasks talk to each other by posting messages to those mailboxes. A task never reaches into another task or calls into it directly. It sends a message, and the other side handles it when it gets to it.</p>
 
@@ -83,7 +83,7 @@
 
 <p>Programs ported from other systems, such as DOOM, bring their own <code>malloc</code>, which carves smaller pieces out of one large <code>mem:</code> file.</p>
 
-<h2>Notable differences to the Unix family</h2>
+<h2 id="differences">Notable differences to the Unix family</h2>
 
 <p>If you know Linux, BSD or macOS, Fudge will feel familiar at the prompt. There is a shell with pipes and redirection, and tools such as <code>ls</code>, <code>grep</code>, <code>tail</code> and the <code>vi</code> editor. Underneath, it works differently, and these are the places where habits from Unix will lead you astray.</p>
 

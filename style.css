@@ -343,6 +343,18 @@ p {
     font-size: 16px;
 }
 
+.feature-more {
+    align-self: flex-start;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--accent);
+}
+
+.feature-more::after {
+    content: " \2192";
+}
+
 /* Example */
 
 .example {
