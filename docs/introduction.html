@@ -60,19 +60,15 @@
 
 <p>A task can hold only a few pages at once, so one busy program cannot drain the pool. If no page is free, the task waits until one is given back. When a task exits, the pages it owned return to the pool.</p>
 
-<h2>Notable differences to the Unix family</h2>
+<h2 id="memory">Memory</h2>
 
-<p>If you know Linux, BSD or macOS, Fudge will feel familiar at the prompt. There is a shell with pipes and redirection, and tools such as <code>ls</code>, <code>grep</code>, <code>tail</code> and the <code>vi</code> editor. Underneath, it works differently, and these are the places where habits from Unix will lead you astray.</p>
+<p>Fudge provides no heap, neither inside the kernel nor for programs, and there is no <code>malloc</code>. Memory is planned up front instead of being asked for as it is needed.</p>
 
 <ul>
-<li><strong>No POSIX and no libc.</strong> Fudge is written in strict C89, and every program is built on Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</li>
-<li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights.</li>
-<li><strong>File permissions are ignored.</strong> A file has a name, a type and a size, and nothing more. There are no read, write or execute bits and no owners, so any task can read, write or run any file.</li>
-<li><strong>Options and paths are kept apart.</strong> Every word that starts with <code>-</code> is an option, and it always takes a value, as in <code>tail -n 2</code>. Every word without a <code>-</code> is a file path. There are no single-letter flags to bundle together and no <code>--</code> to end them. An option can be shortened as long as it stays unambiguous, and <code>-help</code> lists the options a program understands.</li>
-<li><strong>No malloc.</strong> Fudge has no general-purpose heap. Dynamic memory comes from <strong>memsrv</strong>, a small memory server inside the kernel, explained below. The kernel allocates nothing for itself either: its tables for tasks, mailboxes and messages are sized when Fudge is built, so nothing in it can fragment or leak.</li>
-<li><strong>Paths start with a volume.</strong> There is no single tree rooted at <code>/</code> with disks mounted into its directories. Fudge calls each separate tree of files a <strong>volume</strong>, and a path begins with the volume's name and a colon, such as <code>initrd:bin/ls</code> or <code>mem:background</code>. Behind each volume is the service that holds its files, and mounting a disk partition starts a new service, which appears as a new volume.</li>
-<li><strong>No fork and exec.</strong> A program is started by spawning it as a new task. Nothing is copied from the task that started it.</li>
-<li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
+<li><strong>Everything is sized when it is built.</strong> The kernel's tables for tasks, mailboxes, messages and pages have fixed sizes chosen when Fudge is compiled. Nothing is allocated while it runs, so nothing in it can fragment or leak. Programs follow the same habit and keep most of their buffers in fixed-size arrays.</li>
+<li><strong>Everything is linked statically.</strong> The kernel and every program are linked into complete, self-contained binaries. There are no shared libraries and no dynamic linker, so a program runs exactly the code it was built with.</li>
+<li><strong>Modules are the one exception.</strong> Drivers and other kernel modules are built as relocatable objects. Fudge links each one into the running kernel when it is loaded, and can unload it again.</li>
+<li><strong>Dynamic memory comes from memsrv.</strong> When a program does need memory whose size it cannot know in advance, it asks memsrv, a small memory server inside the kernel.</li>
 </ul>
 
 <h3>How memsrv works</h3>
@@ -86,6 +82,21 @@
 <p>Because the memory is a named file, it can be shared. Prince of Persia draws its picture into a file called <code>mem:popscreen0</code>, and the window manager maps the same file to show it in a window, so no pixels are copied between them. The kernel uses memsrv in the same way: each program's code and its stack live in <code>mem:</code> files, and the stack grows one page at a time as it is used.</p>
 
 <p>Programs ported from other systems, such as DOOM, bring their own <code>malloc</code>, which carves smaller pieces out of one large <code>mem:</code> file.</p>
+
+<h2>Notable differences to the Unix family</h2>
+
+<p>If you know Linux, BSD or macOS, Fudge will feel familiar at the prompt. There is a shell with pipes and redirection, and tools such as <code>ls</code>, <code>grep</code>, <code>tail</code> and the <code>vi</code> editor. Underneath, it works differently, and these are the places where habits from Unix will lead you astray.</p>
+
+<ul>
+<li><strong>No POSIX and no libc.</strong> Fudge is written in strict C89, and every program is built on Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</li>
+<li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights.</li>
+<li><strong>File permissions are ignored.</strong> A file has a name, a type and a size, and nothing more. There are no read, write or execute bits and no owners, so any task can read, write or run any file.</li>
+<li><strong>Options and paths are kept apart.</strong> Every word that starts with <code>-</code> is an option, and it always takes a value, as in <code>tail -n 2</code>. Every word without a <code>-</code> is a file path. There are no single-letter flags to bundle together and no <code>--</code> to end them. An option can be shortened as long as it stays unambiguous, and <code>-help</code> lists the options a program understands.</li>
+<li><strong>No malloc and no shared libraries.</strong> There is no heap, and every program is linked statically. <a href="#memory">Memory</a> above explains what Fudge does instead.</li>
+<li><strong>Paths start with a volume.</strong> There is no single tree rooted at <code>/</code> with disks mounted into its directories. Fudge calls each separate tree of files a <strong>volume</strong>, and a path begins with the volume's name and a colon, such as <code>initrd:bin/ls</code> or <code>mem:background</code>. Behind each volume is the service that holds its files, and mounting a disk partition starts a new service, which appears as a new volume.</li>
+<li><strong>No fork and exec.</strong> A program is started by spawning it as a new task. Nothing is copied from the task that started it.</li>
+<li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
+</ul>
 
 <h2>No walls between tasks</h2>
 
