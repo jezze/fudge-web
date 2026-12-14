@@ -36,71 +36,177 @@
 
 <p class="lead">The quickest way to try Fudge is to download a ready-made release. You don't need to build anything.</p>
 
-<p>This chapter shows how to run a release in the QEMU emulator, put it on a USB stick or CD, and add it to the GRUB boot menu of a computer you already have. It covers PCs. Releases for the other architectures, and builds of your own, are covered in <a href="#vmctrl">Run with vmctrl</a> at the end.</p>
+<p>This chapter shows how to download a release and run it in the QEMU emulator. On PCs it also shows how to put Fudge on a USB stick or CD, and how to add it to the GRUB boot menu of a computer you already have. If you have <a href="building.html">built Fudge yourself</a>, skip the download: your build gives you the same files.</p>
 
 <div class="picker">
 <fieldset class="target-picker">
-<legend class="mono-label">Target</legend>
+<legend class="mono-label">Architecture</legend>
 <div class="target-options">
-<input type="radio" name="pc" id="pc-x86_64-mboot2" value="x86_64-mboot2" checked><label for="pc-x86_64-mboot2">x86_64-mboot2</label>
-<input type="radio" name="pc" id="pc-x86-mboot2" value="x86-mboot2"><label for="pc-x86-mboot2">x86-mboot2</label>
-<input type="radio" name="pc" id="pc-x86-mboot" value="x86-mboot"><label for="pc-x86-mboot">x86-mboot</label>
+<input type="radio" name="arch" id="arch-x86" value="x86"><label for="arch-x86">x86</label>
+<input type="radio" name="arch" id="arch-x86_64" value="x86_64" checked><label for="arch-x86_64">x86_64</label>
+<input type="radio" name="arch" id="arch-aarch64" value="aarch64"><label for="arch-aarch64">aarch64</label>
+<input type="radio" name="arch" id="arch-arm" value="arm"><label for="arch-arm">arm</label>
+<input type="radio" name="arch" id="arch-riscv32" value="riscv32"><label for="arch-riscv32">riscv32</label>
+<input type="radio" name="arch" id="arch-riscv64" value="riscv64"><label for="arch-riscv64">riscv64</label>
+<input type="radio" name="arch" id="arch-m68k" value="m68k"><label for="arch-m68k">m68k</label>
 </div>
 </fieldset>
-<p class="target-desc" data-pc="x86_64-mboot2">For 64-bit PCs. Comes with a bootable ISO. Choose this one if you are unsure.</p>
-<p class="target-desc" data-pc="x86-mboot2">For 32-bit PCs, as a multiboot2 kernel. Comes with a bootable ISO.</p>
-<p class="target-desc" data-pc="x86-mboot">For 32-bit PCs, as a multiboot kernel. It has no ISO, but QEMU can start it directly.</p>
+<fieldset class="target-picker">
+<legend class="mono-label">Target</legend>
+<div class="target-options">
+<span class="target-choice" data-arch="x86"><input type="radio" name="target" id="t-x86-mboot" value="x86-mboot"><label for="t-x86-mboot">x86-mboot</label></span>
+<span class="target-choice" data-arch="x86"><input type="radio" name="target" id="t-x86-mboot2" value="x86-mboot2"><label for="t-x86-mboot2">x86-mboot2</label></span>
+<span class="target-choice" data-arch="x86_64"><input type="radio" name="target" id="t-x86_64-mboot2" value="x86_64-mboot2"><label for="t-x86_64-mboot2">x86_64-mboot2</label></span>
+<span class="target-choice" data-arch="aarch64"><input type="radio" name="target" id="t-aarch64-virt" value="aarch64-virt"><label for="t-aarch64-virt">aarch64-virt</label></span>
+<span class="target-choice" data-arch="arm"><input type="radio" name="target" id="t-arm-integratorcp" value="arm-integratorcp"><label for="t-arm-integratorcp">arm-integratorcp</label></span>
+<span class="target-choice" data-arch="riscv32"><input type="radio" name="target" id="t-riscv32-virt" value="riscv32-virt"><label for="t-riscv32-virt">riscv32-virt</label></span>
+<span class="target-choice" data-arch="riscv64"><input type="radio" name="target" id="t-riscv64-virt" value="riscv64-virt"><label for="t-riscv64-virt">riscv64-virt</label></span>
+<span class="target-choice" data-arch="m68k"><input type="radio" name="target" id="t-m68k-m68kvirt" value="m68k-m68kvirt"><label for="t-m68k-m68kvirt">m68k-m68kvirt</label></span>
+<span class="target-choice" data-arch="m68k"><input type="radio" name="target" id="t-m68k-amiga" value="m68k-amiga"><label for="t-m68k-amiga">m68k-amiga</label></span>
+</div>
+</fieldset>
+<p class="target-desc" data-target="x86-mboot">A multiboot kernel. QEMU can load it directly, so this is the quickest way to try x86.</p>
+<p class="target-desc" data-target="x86-mboot2">A multiboot2 kernel. It also boots under UEFI, but QEMU can only start it from an ISO or a disk image.</p>
+<p class="target-desc" data-target="x86_64-mboot2">A multiboot2 kernel for 64-bit PCs. It boots from BIOS or UEFI.</p>
+<p class="target-desc" data-target="aarch64-virt">QEMU's virt machine.</p>
+<p class="target-desc" data-target="arm-integratorcp">The Integrator/CP board.</p>
+<p class="target-desc" data-target="riscv32-virt">QEMU's virt machine.</p>
+<p class="target-desc" data-target="riscv64-virt">QEMU's virt machine.</p>
+<p class="target-desc" data-target="m68k-m68kvirt">QEMU's m68k virt machine, a 68040.</p>
+<p class="target-desc" data-target="m68k-amiga">Amigas with a 68040, 68060 or 68080. Besides the kernel it builds <code>fudgeboot</code>, an AmigaDOS program that starts Fudge.</p>
 </div>
 
-<p class="picker-note">Every command in this chapter follows the target you choose here.</p>
+<p class="picker-note">Everything in this chapter follows the architecture and target you choose here.</p>
 
 <h2>Download a release</h2>
 
-<p>Every release on the <a href="https://github.com/jezze/fudge/releases">releases page</a> has one archive per target. Download the one for your target and unpack it:</p>
+<p>Every release on the <a href="https://github.com/jezze/fudge/releases">releases page</a> has one archive per target.<span data-target="aarch64-virt arm-integratorcp riscv32-virt riscv64-virt m68k-m68kvirt"> This target runs with <code>vmctrl</code>, a script in Fudge's source, so get the source at the same version as the release and unpack the archive into it:</span><span data-target="x86-mboot x86-mboot2 x86_64-mboot2 m68k-amiga"> Download the one for your target and unpack it:</span></p>
 
-<pre class="code shell" data-pc="x86_64-mboot2"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-x86_64-mboot2.tar.gz
+<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-x86-mboot.tar.gz
 <span class="p">$</span> mkdir fudge
-<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-x86_64-mboot2.tar.gz -C fudge
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-x86-mboot.tar.gz -C fudge
 <span class="p">$</span> cd fudge</code></pre>
-<pre class="code shell" data-pc="x86-mboot2"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-x86-mboot2.tar.gz
+<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-x86-mboot2.tar.gz
 <span class="p">$</span> mkdir fudge
 <span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-x86-mboot2.tar.gz -C fudge
 <span class="p">$</span> cd fudge</code></pre>
-<pre class="code shell" data-pc="x86-mboot"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-x86-mboot.tar.gz
+<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-x86_64-mboot2.tar.gz
 <span class="p">$</span> mkdir fudge
-<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-x86-mboot.tar.gz -C fudge
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-x86_64-mboot2.tar.gz -C fudge
+<span class="p">$</span> cd fudge</code></pre>
+<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
+<span class="p">$</span> cd fudge
+<span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-aarch64-virt.tar.gz
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-aarch64-virt.tar.gz</code></pre>
+<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
+<span class="p">$</span> cd fudge
+<span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-arm-integratorcp.tar.gz
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-arm-integratorcp.tar.gz</code></pre>
+<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
+<span class="p">$</span> cd fudge
+<span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-riscv32-virt.tar.gz
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-riscv32-virt.tar.gz</code></pre>
+<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
+<span class="p">$</span> cd fudge
+<span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-riscv64-virt.tar.gz
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-riscv64-virt.tar.gz</code></pre>
+<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
+<span class="p">$</span> cd fudge
+<span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-m68k-m68kvirt.tar.gz
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-m68k-m68kvirt.tar.gz</code></pre>
+<pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-m68k-amiga.tar.gz
+<span class="p">$</span> mkdir fudge
+<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-m68k-amiga.tar.gz -C fudge
 <span class="p">$</span> cd fudge</code></pre>
 
 <p>These commands use v0.0.1-rc1, the newest release when this was written. For a newer release, change the version in the commands.</p>
 
-<p>The archive holds the kernel, <code>fudge</code>, and the ramdisk, <code>fudge.cpio</code>.<span data-pc="x86_64-mboot2 x86-mboot2"> It also holds <code>fudge.iso</code>, a bootable image with both of them and the GRUB boot loader.</span></p>
+<p>The archive holds the kernel, <code>fudge</code>, and the ramdisk, <code>fudge.cpio</code>.<span data-target="x86-mboot2 x86_64-mboot2"> It also holds <code>fudge.iso</code>, a bootable image with both of them and the GRUB boot loader.</span><span data-target="m68k-amiga"> It also holds <code>fudgeboot</code>, the AmigaDOS program that starts Fudge.</span></p>
 
+<section data-target="x86-mboot x86-mboot2 x86_64-mboot2">
 <h2 id="init">Take out init</h2>
 
 <p>When GRUB or QEMU start Fudge directly, they also load its first program, <code>init</code>, as a file of its own. It is inside the ramdisk, so take it out with <code>cpio</code>:</p>
 
 <pre class="code shell"><code><span class="p">$</span> cpio -i --quiet --to-stdout build/initrd/bin/init &lt; fudge.cpio &gt; init</code></pre>
 
-<p><span data-pc="x86_64-mboot2 x86-mboot2">You only need this to add Fudge to GRUB. The ISO already has it.</span><span data-pc="x86-mboot">You need it both to run Fudge in QEMU and to add it to GRUB.</span></p>
+<p><span data-target="x86-mboot2 x86_64-mboot2">You only need this to add Fudge to GRUB. The ISO already has it.</span><span data-target="x86-mboot">You need it both to run Fudge directly in QEMU and to add it to GRUB.</span></p>
+</section>
 
-<h2>Run it in QEMU</h2>
+<h2 id="run">Run it</h2>
 
-<p>Install QEMU first. On Debian and Ubuntu it is in the <code>qemu-system-x86</code> package. Then start Fudge from the folder you unpacked it in:</p>
+<section data-target="x86-mboot2 x86_64-mboot2">
+<h3>Boot the ISO in QEMU</h3>
 
-<pre class="code shell" data-pc="x86_64-mboot2"><code><span class="p">$</span> qemu-system-x86_64 -m 256 -cdrom fudge.iso -serial stdio</code></pre>
-<pre class="code shell" data-pc="x86-mboot2"><code><span class="p">$</span> qemu-system-x86_64 -m 256 -cdrom fudge.iso -serial stdio</code></pre>
-<pre class="code shell" data-pc="x86-mboot"><code><span class="p">$</span> qemu-system-x86_64 -m 256 -kernel fudge -initrd fudge.cpio,init -serial stdio</code></pre>
+<p>Install QEMU first. On Debian and Ubuntu it is in the <code>qemu-system-x86</code> package. Then start the ISO from the folder you unpacked it in:</p>
 
-<p data-pc="x86_64-mboot2 x86-mboot2">QEMU boots the ISO and GRUB shows a menu with one entry, <strong>Fudge OS</strong>. Press Enter to start it. After a moment the desktop appears in QEMU's window.</p>
-<p data-pc="x86-mboot">QEMU loads Fudge directly, and after a moment the desktop appears in QEMU's window.</p>
+<pre class="code shell"><code><span class="p">$</span> qemu-system-x86_64 -m 256 -cdrom fudge.iso -serial stdio</code></pre>
 
-<p>Fudge's shell is also on the serial port, which <code>-serial stdio</code> connects to your terminal. On Linux, add <code>-enable-kvm</code> to make it much faster.</p>
+<p>GRUB shows a menu with one entry, <strong>Fudge OS</strong>. Press Enter to start it, and after a moment the desktop appears in QEMU's window. Fudge's shell is also on the serial port, which <code>-serial stdio</code> connects to your terminal. On Linux, add <code>-enable-kvm</code> to make it much faster.</p>
+</section>
 
+<section data-target="x86-mboot">
+<h3>Start it directly in QEMU</h3>
+
+<p>Install QEMU first. On Debian and Ubuntu it is in the <code>qemu-system-x86</code> package. Then start Fudge from the folder you unpacked it in, with the <code>init</code> you took out above:</p>
+
+<pre class="code shell"><code><span class="p">$</span> qemu-system-x86_64 -m 256 -kernel fudge -initrd fudge.cpio,init -serial stdio</code></pre>
+
+<p>QEMU loads Fudge without a boot loader, and after a moment the desktop appears in QEMU's window. Fudge's shell is also on the serial port, which <code>-serial stdio</code> connects to your terminal. On Linux, add <code>-enable-kvm</code> to make it much faster.</p>
+</section>
+
+<section data-target="x86-mboot x86-mboot2 x86_64-mboot2 aarch64-virt arm-integratorcp riscv32-virt riscv64-virt m68k-m68kvirt">
+<h3 id="vmctrl">Run with vmctrl</h3>
+
+<p><span data-target="x86-mboot x86-mboot2 x86_64-mboot2">Fudge's source also comes with a script called <code>vmctrl</code>, which starts Fudge in QEMU with the same settings the developers use. To use it with a release, get the source at the same version and unpack the archive into it:</span><span data-target="aarch64-virt arm-integratorcp riscv32-virt riscv64-virt m68k-m68kvirt"><code>vmctrl</code> starts Fudge in QEMU with the right machine and devices for this target. Install QEMU, then run it from the top of the source tree:</span></p>
+
+<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> cd ..
+<span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git fudge-src
+<span class="p">$</span> cd fudge-src
+<span class="p">$</span> tar -xzf ../fudge-v0.0.1-rc1-x86-mboot.tar.gz
+<span class="p">$</span> cpio -id --quiet build/initrd/bin/init &lt; fudge.cpio
+<span class="p">$</span> ./vmctrl run</code></pre>
+<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> cd ..
+<span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git fudge-src
+<span class="p">$</span> cd fudge-src
+<span class="p">$</span> tar -xzf ../fudge-v0.0.1-rc1-x86-mboot2.tar.gz
+<span class="p">$</span> ./vmctrl run -i fudge.iso</code></pre>
+<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> cd ..
+<span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git fudge-src
+<span class="p">$</span> cd fudge-src
+<span class="p">$</span> tar -xzf ../fudge-v0.0.1-rc1-x86_64-mboot2.tar.gz
+<span class="p">$</span> ./vmctrl run -x x86_64 -i fudge.iso</code></pre>
+<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> ./vmctrl run -x aarch64</code></pre>
+<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> ./vmctrl run -x arm</code></pre>
+<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> ./vmctrl run -x riscv32</code></pre>
+<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> ./vmctrl run -x riscv64</code></pre>
+<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> ./vmctrl run -x m68k</code></pre>
+
+<p>If you built Fudge yourself, run <code><span data-target="x86-mboot">./vmctrl run</span><span data-target="x86-mboot2">./vmctrl run -i fudge.iso</span><span data-target="x86_64-mboot2">./vmctrl run -x x86_64 -i fudge.iso</span><span data-target="aarch64-virt">./vmctrl run -x aarch64</span><span data-target="arm-integratorcp">./vmctrl run -x arm</span><span data-target="riscv32-virt">./vmctrl run -x riscv32</span><span data-target="riscv64-virt">./vmctrl run -x riscv64</span><span data-target="m68k-m68kvirt">./vmctrl run -x m68k</span></code> from your source tree instead.<span data-target="x86-mboot2 x86_64-mboot2"> Run <code>make fudge.iso</code> first to make the ISO; it needs <code>grub-mkrescue</code>, so if you build with Docker, run it on your own machine.</span></p>
+
+<p data-target="x86-mboot2">Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
+<p data-target="x86_64-mboot2">Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
+<p data-target="aarch64-virt">QEMU's window shows the desktop, and the shell and kernel messages are on the serial port in your terminal.</p>
+<p data-target="arm-integratorcp">The shell is in your terminal, and kernel messages go to the second serial port in QEMU's window.</p>
+<p data-target="riscv32-virt">If QEMU says it can not find the RISC-V BIOS, your distribution left out <code>opensbi-riscv32-generic-fw_dynamic.bin</code>. Take it from <code>pc-bios/</code> in QEMU's source for your version and put it in QEMU's data directory, usually <code>/usr/share/qemu</code>.</p>
+<p data-target="riscv64-virt">QEMU's window shows the desktop, and the shell and kernel messages share the serial port in your terminal.</p>
+<p data-target="m68k-m68kvirt">QEMU's window shows the desktop, and the shell and kernel messages share the serial port in your terminal.</p>
+
+<p><span data-target="x86-mboot x86-mboot2 x86_64-mboot2">For x86, <code>vmctrl</code> always turns on KVM, which needs Linux and a CPU with virtualization switched on. </span>To give Fudge a network connection, add <code>-N</code>. <code>./vmctrl help</code> lists every other option.</p>
+</section>
+
+<section data-target="m68k-amiga">
+<h3>Start it on an Amiga</h3>
+
+<p>This target does not run in QEMU. Copy <code>fudgeboot</code> to the Amiga and run it from an AmigaOS or AROS shell. So far it has been tested in the FS-UAE emulator as an A4000/040. <code>README.m68k.md</code> in Fudge's source has the emulator settings and explains how to make a disk the Amiga can boot from.</p>
+</section>
+
+<section data-target="x86-mboot x86-mboot2 x86_64-mboot2">
 <h2>Make a bootable USB stick or CD</h2>
 
-<p data-pc="x86-mboot">The <code>x86-mboot</code> target has no ISO. To boot a PC from a USB stick or CD, choose <code>x86-mboot2</code> or <code>x86_64-mboot2</code> above.</p>
+<p data-target="x86-mboot">The <code>x86-mboot</code> target has no ISO. To boot a PC from a USB stick or CD, choose <code>x86-mboot2</code>, or <code>x86_64-mboot2</code> on a 64-bit PC.</p>
 
-<div data-pc="x86_64-mboot2 x86-mboot2">
+<div data-target="x86-mboot2 x86_64-mboot2">
 <p><code>fudge.iso</code> works both as a CD image and written straight to a USB stick, and it starts on PCs with either BIOS or UEFI.</p>
 
 <h3>USB stick</h3>
@@ -122,7 +228,9 @@
 
 <p>Restart the computer and open its boot menu, usually with F12, F11, F10 or Esc while it starts, then choose the USB stick or CD. Fudge's drivers cover a limited set of hardware, so it may not start on every PC.</p>
 </div>
+</section>
 
+<section data-target="x86-mboot x86-mboot2 x86_64-mboot2">
 <h2>Add Fudge to GRUB</h2>
 
 <p>If your computer already starts Linux with GRUB, you can add Fudge to its boot menu. You need <code>init</code> from <a href="#init">Take out init</a>.</p>
@@ -135,28 +243,28 @@
 
 <p>Open <code>/etc/grub.d/40_custom</code> as root in a text editor and add this to the end:</p>
 
-<pre class="code" data-pc="x86_64-mboot2"><code>menuentry &quot;Fudge&quot; {
-    insmod all_video
-    multiboot2 /boot/fudge
-    module2 /boot/fudge.cpio
-    module2 /boot/init
-}</code></pre>
-<pre class="code" data-pc="x86-mboot2"><code>menuentry &quot;Fudge&quot; {
-    insmod all_video
-    multiboot2 /boot/fudge
-    module2 /boot/fudge.cpio
-    module2 /boot/init
-}</code></pre>
-<pre class="code" data-pc="x86-mboot"><code>menuentry &quot;Fudge&quot; {
+<pre class="code" data-target="x86-mboot"><code>menuentry &quot;Fudge&quot; {
     insmod all_video
     multiboot /boot/fudge
     module /boot/fudge.cpio
     module /boot/init
 }</code></pre>
+<pre class="code" data-target="x86-mboot2"><code>menuentry &quot;Fudge&quot; {
+    insmod all_video
+    multiboot2 /boot/fudge
+    module2 /boot/fudge.cpio
+    module2 /boot/init
+}</code></pre>
+<pre class="code" data-target="x86_64-mboot2"><code>menuentry &quot;Fudge&quot; {
+    insmod all_video
+    multiboot2 /boot/fudge
+    module2 /boot/fudge.cpio
+    module2 /boot/init
+}</code></pre>
 
 <p>If <code>/boot</code> is a partition of its own, GRUB sees the files at the top of it, so leave <code>/boot</code> out of the paths: <code>/fudge</code>, <code>/fudge.cpio</code> and <code>/init</code>.</p>
 
-<p data-pc="x86-mboot">A multiboot kernel does not start under UEFI. If your computer starts in UEFI mode, use <code>x86-mboot2</code> instead.</p>
+<p data-target="x86-mboot">A multiboot kernel does not start under UEFI. If your computer starts in UEFI mode, use <code>x86-mboot2</code> instead.</p>
 
 <h3>3. Update GRUB</h3>
 
@@ -169,48 +277,7 @@
 <pre class="code shell"><code><span class="p">$</span> sudo grub-mkconfig -o /boot/grub/grub.cfg</code></pre>
 
 <p>On Fedora the command is <code>grub2-mkconfig</code> and the file is <code>/boot/grub2/grub.cfg</code>. Restart the computer and choose <strong>Fudge</strong> in the boot menu.</p>
-
-<h2 id="vmctrl">Run with vmctrl</h2>
-
-<p>Fudge's source comes with a script called <code>vmctrl</code> that starts Fudge in QEMU on every architecture. Use it to run a build of your own (see <a href="building.html">Building</a>), or a release for an architecture other than x86. Run it on your own machine, from the top of the source tree, with QEMU installed.</p>
-
-<div class="table-wrap">
-<table class="program-table">
-<thead><tr><th scope="col">Target</th><th scope="col">Command</th></tr></thead>
-<tbody>
-<tr><td><code>x86-mboot</code></td><td><code>./vmctrl run</code></td></tr>
-<tr><td><code>x86-mboot2</code></td><td><code>make fudge.iso</code><br><code>./vmctrl run -i fudge.iso</code></td></tr>
-<tr><td><code>x86_64-mboot2</code></td><td><code>make fudge.iso</code><br><code>./vmctrl run -x x86_64 -i fudge.iso</code></td></tr>
-<tr><td><code>aarch64-virt</code></td><td><code>./vmctrl run -x aarch64</code></td></tr>
-<tr><td><code>arm-integratorcp</code></td><td><code>./vmctrl run -x arm</code></td></tr>
-<tr><td><code>riscv32-virt</code></td><td><code>./vmctrl run -x riscv32</code></td></tr>
-<tr><td><code>riscv64-virt</code></td><td><code>./vmctrl run -x riscv64</code></td></tr>
-<tr><td><code>m68k-m68kvirt</code></td><td><code>./vmctrl run -x m68k</code></td></tr>
-<tr><td><code>m68k-amiga</code></td><td>Runs on an Amiga, not in QEMU</td></tr>
-</tbody>
-</table>
-</div>
-
-<ul>
-<li><strong>x86-mboot2 and x86_64-mboot2</strong> boot from an ISO, so run <code>make fudge.iso</code> first. It needs <code>grub-mkrescue</code>, so if you build with Docker, run it on your own machine. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</li>
-<li><strong>arm-integratorcp</strong> has its shell in your terminal, and kernel messages go to the second serial port in QEMU's window.</li>
-<li><strong>riscv32-virt</strong>: if QEMU says it can not find the RISC-V BIOS, your distribution left out <code>opensbi-riscv32-generic-fw_dynamic.bin</code>. Take it from <code>pc-bios/</code> in QEMU's source for your version and put it in QEMU's data directory, usually <code>/usr/share/qemu</code>.</li>
-<li><strong>m68k-amiga</strong> does not run in QEMU. Copy <code>fudgeboot</code> to the Amiga and run it from an AmigaOS or AROS shell. So far it has been tested in the FS-UAE emulator as an A4000/040; <code>README.m68k.md</code> has the settings and explains how to make a disk the Amiga can boot from.</li>
-</ul>
-
-<p>To give Fudge a network connection, add <code>-N</code>. <code>./vmctrl help</code> lists every other option.</p>
-
-<h3 id="other">Running a release for another architecture</h3>
-
-<p>Releases also have archives for aarch64, arm, riscv32, riscv64 and m68k. To run one, unpack it into the source tree and use the command above; there is nothing to build. For riscv64:</p>
-
-<pre class="code shell"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
-<span class="p">$</span> cd fudge
-<span class="p">$</span> curl -LO https://github.com/jezze/fudge/releases/download/v0.0.1-rc1/fudge-v0.0.1-rc1-riscv64-virt.tar.gz
-<span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-riscv64-virt.tar.gz
-<span class="p">$</span> ./vmctrl run -x riscv64</code></pre>
-
-<p>Check out the source at the same version as the release, as the <code>--branch</code> option does here, since <code>vmctrl</code> reads some memory addresses from the source.</p>
+</section>
 
 <nav class="doc-pager" aria-label="Chapter navigation">
 <a href="introduction.html"><span class="mono-label">Previous</span>Introduction</a>
