@@ -313,11 +313,17 @@ p {
 /* Features */
 
 .features {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+
+.feature-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 40px 28px;
-    padding-top: 72px;
-    padding-bottom: 72px;
 }
 
 .feature {
