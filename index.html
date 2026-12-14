@@ -1,115 +1,115 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fudge — a concurrent-focused, message-based operating system</title>
-<meta name="description" content="Fudge is a concurrent-focused, message-based operating system where every task talks to the others by posting messages to their mailboxes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fudge — a concurrent-focused, message-based operating system</title>
+    <meta name="description" content="Fudge is a concurrent-focused, message-based operating system where every task talks to the others by posting messages to their mailboxes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
 
-<header class="site-header wrap">
-<a class="logo" href="./">fudge</a>
-<nav class="site-nav" aria-label="Main">
-<a href="docs/">Documentation</a>
-</nav>
-</header>
+    <header class="site-header wrap">
+      <a class="logo" href="./">fudge</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="docs/">Documentation</a>
+      </nav>
+    </header>
 
-<main>
+    <main>
 
-<section class="hero wrap">
-<p class="tagline">A concurrent-focused, message-based operating system</p>
-<h1>Everything is a message.</h1>
-<p class="lead">In Fudge every task has a mailbox. They don't call each other; they post, and they listen.</p>
-<div class="buttons">
-<a class="button button-primary" href="https://github.com/jezze/fudge">View the source</a>
-<a class="button" href="docs/">Documentation</a>
-</div>
-</section>
+      <section class="hero wrap">
+        <p class="tagline">A concurrent-focused, message-based operating system</p>
+        <h1>Everything is a message.</h1>
+        <p class="lead">In Fudge every task has a mailbox. They don't call each other; they post, and they listen.</p>
+        <div class="buttons">
+          <a class="button button-primary" href="https://github.com/jezze/fudge">View the source</a>
+          <a class="button" href="docs/">Documentation</a>
+        </div>
+      </section>
 
-<section id="download" class="band">
-<div class="download wrap">
-<div class="download-info">
-<p class="mono-label">Latest release</p>
-<h2 class="version">v0.0.1-rc1</h2>
-<p>The first release candidate. Downloads are attached to the release on GitHub. Want what's newest? Build from master instead.</p>
-<div id="archs" class="archs">
-<p class="mono-label">Supported architectures</p>
-<ul>
-<li>x86</li>
-<li>x86_64</li>
-<li>aarch64</li>
-<li>arm</li>
-<li>riscv32</li>
-<li>riscv64</li>
-<li>m68k</li>
-</ul>
-</div>
-</div>
-<div class="download-actions">
-<a class="button button-primary" href="https://github.com/jezze/fudge/releases/latest">Download v0.0.1-rc1
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v11M5 9l5 5 5-5M4 17h12"/></svg></a>
-<a class="button button-quiet" href="https://github.com/jezze/fudge/releases">All releases</a>
-<a class="button button-quiet" href="https://github.com/jezze/fudge#readme">Build from source</a>
-</div>
-</div>
-</section>
+      <section id="download" class="band">
+        <div class="download wrap">
+          <div class="download-info">
+            <p class="mono-label">Latest release</p>
+            <h2 class="version">v0.0.1-rc1</h2>
+            <p>The first release candidate. Downloads are attached to the release on GitHub. Want what's newest? Build from master instead.</p>
+            <div id="archs" class="archs">
+              <p class="mono-label">Supported architectures</p>
+              <ul>
+                <li>x86</li>
+                <li>x86_64</li>
+                <li>aarch64</li>
+                <li>arm</li>
+                <li>riscv32</li>
+                <li>riscv64</li>
+                <li>m68k</li>
+              </ul>
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="button button-primary" href="https://github.com/jezze/fudge/releases/latest">Download v0.0.1-rc1
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v11M5 9l5 5 5-5M4 17h12"/></svg></a>
+            <a class="button button-quiet" href="https://github.com/jezze/fudge/releases">All releases</a>
+            <a class="button button-quiet" href="https://github.com/jezze/fudge#readme">Build from source</a>
+          </div>
+        </div>
+      </section>
 
-<section id="screenshots" class="screenshots wrap">
-<h2>Screenshots</h2>
-<div class="shots">
-<figure class="wide">
-<a href="screenshots/desktop.png"><img src="screenshots/desktop.png" alt="The Fudge desktop with a shell window" width="1056" height="594"></a>
-<figcaption>The desktop with a shell. Windows are translucent.</figcaption>
-</figure>
-<figure>
-<a href="screenshots/browser.png"><img src="screenshots/browser.png" alt="The Fudge web browser showing a page" width="516" height="290" loading="lazy"></a>
-<figcaption>The built-in web browser.</figcaption>
-</figure>
-<figure>
-<a href="screenshots/doom.png"><img src="screenshots/doom.png" alt="Fudge running DOOM twice and Prince of Persia" width="516" height="290" loading="lazy"></a>
-<figcaption>Fudge running DOOM twice and Prince of Persia.</figcaption>
-</figure>
-</div>
-</section>
+      <section id="screenshots" class="screenshots wrap">
+        <h2>Screenshots</h2>
+        <div class="shots">
+          <figure class="wide">
+            <a href="screenshots/desktop.png"><img src="screenshots/desktop.png" alt="The Fudge desktop with a shell window" width="1056" height="594"></a>
+            <figcaption>The desktop with a shell. Windows are translucent.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/browser.png"><img src="screenshots/browser.png" alt="The Fudge web browser showing a page" width="516" height="290" loading="lazy"></a>
+            <figcaption>The built-in web browser.</figcaption>
+          </figure>
+          <figure>
+            <a href="screenshots/doom.png"><img src="screenshots/doom.png" alt="Fudge running DOOM twice and Prince of Persia" width="516" height="290" loading="lazy"></a>
+            <figcaption>Fudge running DOOM twice and Prince of Persia.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-<section id="features" class="features wrap">
-<h2>Features</h2>
-<div class="feature-list">
-<div class="feature">
-<h3>Concurrency made easy</h3>
-<p>Built on the actor model. Instead of threads and locks, tasks pass messages, and the kernel delivers them.</p>
-<a class="feature-more" href="docs/introduction.html#messages">More details</a>
-</div>
-<div class="feature">
-<h3>Predictable memory</h3>
-<p>The kernel never allocates as it runs. Its tables are sized at build time, so nothing fragments and nothing leaks.</p>
-<a class="feature-more" href="docs/introduction.html#memory">More details</a>
-</div>
-<div class="feature">
-<h3>Unique but familiar</h3>
-<p>It looks like Unix at the prompt: pipes, redirection and the usual tools. Under the hood it's all Fudge, with no POSIX layer and no libc.</p>
-<a class="feature-more" href="docs/introduction.html#differences">More details</a>
-</div>
-<div class="feature">
-<h3>Not just a hobby</h3>
-<p>The goal is an OS for everyday use: browsing, writing, chatting and playing, on real hardware across many platforms.</p>
-</div>
-</div>
-</section>
+      <section id="features" class="features wrap">
+        <h2>Features</h2>
+        <div class="feature-list">
+          <div class="feature">
+            <h3>Concurrency made easy</h3>
+            <p>Built on the actor model. Instead of threads and locks, tasks pass messages, and the kernel delivers them.</p>
+            <a class="feature-more" href="docs/introduction.html#messages">More details</a>
+          </div>
+          <div class="feature">
+            <h3>Predictable memory</h3>
+            <p>The kernel never allocates as it runs. Its tables are sized at build time, so nothing fragments and nothing leaks.</p>
+            <a class="feature-more" href="docs/introduction.html#memory">More details</a>
+          </div>
+          <div class="feature">
+            <h3>Unique but familiar</h3>
+            <p>It looks like Unix at the prompt: pipes, redirection and the usual tools. Under the hood it's all Fudge, with no POSIX layer and no libc.</p>
+            <a class="feature-more" href="docs/introduction.html#differences">More details</a>
+          </div>
+          <div class="feature">
+            <h3>Not just a hobby</h3>
+            <p>The goal is an OS for everyday use: browsing, writing, chatting and playing, on real hardware across many platforms.</p>
+          </div>
+        </div>
+      </section>
 
-<section id="example" class="band">
-<div class="example wrap">
-<div class="example-text">
-<h2>A program, start to finish</h2>
-<p>This is <code>echo</code>, exactly as it ships with Fudge. There is no main loop to write.</p>
-<p><code>init</code> binds a handler to each message type it cares about. Data that arrives is sent straight back to whoever sent it. A path is read from disk and forwarded piece by piece.</p>
-</div>
-<pre class="code"><code><span class="p">#include</span> <span class="c">&lt;fudge.h&gt;</span>
+      <section id="example" class="band">
+        <div class="example wrap">
+          <div class="example-text">
+            <h2>A program, start to finish</h2>
+            <p>This is <code>echo</code>, exactly as it ships with Fudge. There is no main loop to write.</p>
+            <p><code>init</code> binds a handler to each message type it cares about. Data that arrives is sent straight back to whoever sent it. A path is read from disk and forwarded piece by piece.</p>
+          </div>
+          <pre class="code"><code><span class="p">#include</span> <span class="c">&lt;fudge.h&gt;</span>
 <span class="p">#include</span> <span class="c">&lt;abi.h&gt;</span>
 
 <span class="k">static</span> <span class="k">void</span> <span class="f">output</span>(<span class="k">unsigned</span> <span class="k">int</span> source, <span class="k">struct</span> message *message)
@@ -140,15 +140,15 @@
     <span class="f">channel_bind</span>(<span class="c">MESSAGE_TYPE_PATH</span>, onpath);
 
 }</code></pre>
-</div>
-</section>
+        </div>
+      </section>
 
-</main>
+    </main>
 
-<footer class="site-footer wrap">
-<span>Fudge is MIT licensed.</span>
-<a href="https://github.com/jezze/fudge">github.com/jezze/fudge</a>
-</footer>
+    <footer class="site-footer wrap">
+      <span>Fudge is MIT licensed.</span>
+      <a href="https://github.com/jezze/fudge">github.com/jezze/fudge</a>
+    </footer>
 
-</body>
+  </body>
 </html>

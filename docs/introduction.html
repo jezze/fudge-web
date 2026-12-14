@@ -1,128 +1,128 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Introduction — Fudge documentation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Introduction — Fudge documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body>
 
-<header class="site-header wrap">
-<a class="logo" href="../">fudge</a>
-<nav class="site-nav" aria-label="Main">
-<a href="./">Documentation</a>
-</nav>
-</header>
+    <header class="site-header wrap">
+      <a class="logo" href="../">fudge</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./">Documentation</a>
+      </nav>
+    </header>
 
-<div class="doc-layout wrap">
+    <div class="doc-layout wrap">
 
-<nav class="doc-nav" aria-label="Chapters">
-<p class="mono-label">Chapters</p>
-<ol>
-<li><a href="introduction.html" aria-current="page"><span class="number">01</span>Introduction</a></li>
-<li><a href="install.html"><span class="number">02</span>Install and run</a></li>
-<li><a href="building.html"><span class="number">03</span>Building</a></li>
-<li><a href="programs.html"><span class="number">04</span>Programs</a></li>
-</ol>
-</nav>
+      <nav class="doc-nav" aria-label="Chapters">
+        <p class="mono-label">Chapters</p>
+        <ol>
+          <li><a href="introduction.html" aria-current="page"><span class="number">01</span>Introduction</a></li>
+          <li><a href="install.html"><span class="number">02</span>Install and run</a></li>
+          <li><a href="building.html"><span class="number">03</span>Building</a></li>
+          <li><a href="programs.html"><span class="number">04</span>Programs</a></li>
+        </ol>
+      </nav>
 
-<main class="doc">
-<p class="mono-label">Chapter 1</p>
-<h1>Introduction</h1>
+      <main class="doc">
+        <p class="mono-label">Chapter 1</p>
+        <h1>Introduction</h1>
 
-<p class="lead">Fudge is a concurrent-focused operating system. Where most systems are built around files and function calls, Fudge is built around messages.</p>
+        <p class="lead">Fudge is a concurrent-focused operating system. Where most systems are built around files and function calls, Fudge is built around messages.</p>
 
-<p>This chapter explains what Fudge is, the ideas it is built on, and what to expect when you first use it. The later chapters go into each part in detail.</p>
+        <p>This chapter explains what Fudge is, the ideas it is built on, and what to expect when you first use it. The later chapters go into each part in detail.</p>
 
-<h2 id="messages">Everything is a message</h2>
+        <h2 id="messages">Everything is a message</h2>
 
-<p>Fudge follows the actor model closely. Every task in the system has a mailbox, and tasks talk to each other by posting messages to those mailboxes. A task never reaches into another task or calls into it directly. It sends a message, and the other side handles it when it gets to it.</p>
+        <p>Fudge follows the actor model closely. Every task in the system has a mailbox, and tasks talk to each other by posting messages to those mailboxes. A task never reaches into another task or calls into it directly. It sends a message, and the other side handles it when it gets to it.</p>
 
-<p>A program reads its messages through a <strong>channel</strong>. For each type of message it cares about, it registers a callback, and Fudge runs that callback when a message of that type arrives. Messages that have no callback are simply dropped. A program can also take messages from its channel by hand when it needs to.</p>
+        <p>A program reads its messages through a <strong>channel</strong>. For each type of message it cares about, it registers a callback, and Fudge runs that callback when a message of that type arrives. Messages that have no callback are simply dropped. A program can also take messages from its channel by hand when it needs to.</p>
 
-<p>This makes concurrency a natural part of every program. There is no main loop to write and no threads or locks to manage: several programs run side by side, each handling its own messages. Compared with the asynchronous programming models of file-centric operating systems, the code stays plain and sequential.</p>
+        <p>This makes concurrency a natural part of every program. There is no main loop to write and no threads or locks to manage: several programs run side by side, each handling its own messages. Compared with the asynchronous programming models of file-centric operating systems, the code stays plain and sequential.</p>
 
-<h3>Two kinds of message</h3>
+        <h3>Two kinds of message</h3>
 
-<p>Messages come in two kinds. <strong>Control messages</strong> are short, at most 256 bytes, and carry requests, replies and events: open this path, here is the answer, a key was pressed. The kernel copies them into one of a small, fixed number of slots in the receiver's mailbox.</p>
+        <p>Messages come in two kinds. <strong>Control messages</strong> are short, at most 256 bytes, and carry requests, replies and events: open this path, here is the answer, a key was pressed. The kernel copies them into one of a small, fixed number of slots in the receiver's mailbox.</p>
 
-<p><strong>Data messages</strong> carry the content itself, such as the contents of a file or the text flowing through a pipe. A data message can be up to a full page of 4 KiB, and it does not use a slot. It travels in a page.</p>
+        <p><strong>Data messages</strong> carry the content itself, such as the contents of a file or the text flowing through a pipe. A data message can be up to a full page of 4 KiB, and it does not use a slot. It travels in a page.</p>
 
-<h3>Pages are passed, not copied</h3>
+        <h3>Pages are passed, not copied</h3>
 
-<p>The kernel keeps a pool of pages for data messages, and each page has one owner at a time. A task takes a page from the pool, writes its data into it, and sends it. Sending does not copy the data. The kernel makes the receiver the new owner, and the receiver reads the data where it already lies. A page sits at the same address in every task, so the data needs no translating on the way.</p>
+        <p>The kernel keeps a pool of pages for data messages, and each page has one owner at a time. A task takes a page from the pool, writes its data into it, and sends it. Sending does not copy the data. The kernel makes the receiver the new owner, and the receiver reads the data where it already lies. A page sits at the same address in every task, so the data needs no translating on the way.</p>
 
-<p>Reading a file works the same way in the other direction. The reader lends an empty page to the service that holds the file. The service writes the file's contents straight into that page and hands it back as its reply. No copy of the data is made in the kernel along the way.</p>
+        <p>Reading a file works the same way in the other direction. The reader lends an empty page to the service that holds the file. The service writes the file's contents straight into that page and hands it back as its reply. No copy of the data is made in the kernel along the way.</p>
 
-<p>A task can hold only a few pages at once, so one busy program cannot drain the pool. If no page is free, the task waits until one is given back. When a task exits, the pages it owned return to the pool.</p>
+        <p>A task can hold only a few pages at once, so one busy program cannot drain the pool. If no page is free, the task waits until one is given back. When a task exits, the pages it owned return to the pool.</p>
 
-<h2 id="memory">Memory</h2>
+        <h2 id="memory">Memory</h2>
 
-<p>Fudge provides no heap, neither inside the kernel nor for programs, and there is no <code>malloc</code>. Memory is planned up front instead of being asked for as it is needed.</p>
+        <p>Fudge provides no heap, neither inside the kernel nor for programs, and there is no <code>malloc</code>. Memory is planned up front instead of being asked for as it is needed.</p>
 
-<ul>
-<li><strong>Everything is sized when it is built.</strong> The kernel's tables for tasks, mailboxes, messages and pages have fixed sizes chosen when Fudge is compiled. Nothing is allocated while it runs, so nothing in it can fragment or leak. Programs follow the same habit and keep most of their buffers in fixed-size arrays.</li>
-<li><strong>Everything is linked statically.</strong> The kernel and every program are linked into complete, self-contained binaries. There are no shared libraries and no dynamic linker, so a program runs exactly the code it was built with.</li>
-<li><strong>Modules are the one exception.</strong> Drivers and other kernel modules are built as relocatable objects. Fudge links each one into the running kernel when it is loaded, and can unload it again.</li>
-<li><strong>Dynamic memory comes from memsrv.</strong> When a program does need memory whose size it cannot know in advance, it asks memsrv, a small memory server inside the kernel.</li>
-</ul>
+        <ul>
+          <li><strong>Everything is sized when it is built.</strong> The kernel's tables for tasks, mailboxes, messages and pages have fixed sizes chosen when Fudge is compiled. Nothing is allocated while it runs, so nothing in it can fragment or leak. Programs follow the same habit and keep most of their buffers in fixed-size arrays.</li>
+          <li><strong>Everything is linked statically.</strong> The kernel and every program are linked into complete, self-contained binaries. There are no shared libraries and no dynamic linker, so a program runs exactly the code it was built with.</li>
+          <li><strong>Modules are the one exception.</strong> Drivers and other kernel modules are built as relocatable objects. Fudge links each one into the running kernel when it is loaded, and can unload it again.</li>
+          <li><strong>Dynamic memory comes from memsrv.</strong> When a program does need memory whose size it cannot know in advance, it asks memsrv, a small memory server inside the kernel.</li>
+        </ul>
 
-<h3>How memsrv works</h3>
+        <h3>How memsrv works</h3>
 
-<p>memsrv hands out memory as files. It appears as the <code>mem:</code> service, and every block of memory in it is a file with a name, which you can list with <code>ls mem:</code> like any other directory.</p>
+        <p>memsrv hands out memory as files. It appears as the <code>mem:</code> service, and every block of memory in it is a file with a name, which you can list with <code>ls mem:</code> like any other directory.</p>
 
-<p>A program that needs memory creates a file in <code>mem:</code> and asks memsrv to map it, giving the size it wants. memsrv takes pages from its pool of free memory, clears them, and maps them into the program's address space. The program gets back an address and uses it like any other buffer. A single file can hold up to 32 MiB.</p>
+        <p>A program that needs memory creates a file in <code>mem:</code> and asks memsrv to map it, giving the size it wants. memsrv takes pages from its pool of free memory, clears them, and maps them into the program's address space. The program gets back an address and uses it like any other buffer. A single file can hold up to 32 MiB.</p>
 
-<p>The memory is given back when nothing needs it any more: once the file has been removed and no task has it mapped. When a task exits, its mappings are dropped for it, so a program that crashes does not leak.</p>
+        <p>The memory is given back when nothing needs it any more: once the file has been removed and no task has it mapped. When a task exits, its mappings are dropped for it, so a program that crashes does not leak.</p>
 
-<p>Because the memory is a named file, it can be shared. Prince of Persia draws its picture into a file called <code>mem:popscreen0</code>, and the window manager maps the same file to show it in a window, so no pixels are copied between them. The kernel uses memsrv in the same way: each program's code and its stack live in <code>mem:</code> files, and the stack grows one page at a time as it is used.</p>
+        <p>Because the memory is a named file, it can be shared. Prince of Persia draws its picture into a file called <code>mem:popscreen0</code>, and the window manager maps the same file to show it in a window, so no pixels are copied between them. The kernel uses memsrv in the same way: each program's code and its stack live in <code>mem:</code> files, and the stack grows one page at a time as it is used.</p>
 
-<p>Programs ported from other systems, such as DOOM, bring their own <code>malloc</code>, which carves smaller pieces out of one large <code>mem:</code> file.</p>
+        <p>Programs ported from other systems, such as DOOM, bring their own <code>malloc</code>, which carves smaller pieces out of one large <code>mem:</code> file.</p>
 
-<h2 id="differences">Notable differences to the Unix family</h2>
+        <h2 id="differences">Notable differences to the Unix family</h2>
 
-<p>If you know Linux, BSD or macOS, Fudge will feel familiar at the prompt. There is a shell with pipes and redirection, and tools such as <code>ls</code>, <code>grep</code>, <code>tail</code> and the <code>vi</code> editor. Underneath, it works differently, and these are the places where habits from Unix will lead you astray.</p>
+        <p>If you know Linux, BSD or macOS, Fudge will feel familiar at the prompt. There is a shell with pipes and redirection, and tools such as <code>ls</code>, <code>grep</code>, <code>tail</code> and the <code>vi</code> editor. Underneath, it works differently, and these are the places where habits from Unix will lead you astray.</p>
 
-<ul>
-<li><strong>No POSIX and no libc.</strong> Fudge is written in strict C89, and every program is built on Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</li>
-<li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights: any task can load or unload a kernel module, map any file, or send a message to any other task. This is by design. Fudge is a system to explore and to shape, and nothing is hidden from the programs you run on it.</li>
-<li><strong>File permissions are ignored.</strong> A file has a name, a type and a size, and nothing more. There are no read, write or execute bits and no owners, so any task can read, write or run any file.</li>
-<li><strong>Options and paths are kept apart.</strong> Every word that starts with <code>-</code> is an option, and it always takes a value, as in <code>tail -n 2</code>. Every word without a <code>-</code> is a file path. There are no single-letter flags to bundle together and no <code>--</code> to end them. An option can be shortened as long as it stays unambiguous, and <code>-help</code> lists the options a program understands.</li>
-<li><strong>No malloc and no shared libraries.</strong> There is no heap, and every program is linked statically. <a href="#memory">Memory</a> above explains what Fudge does instead.</li>
-<li><strong>Paths start with a volume.</strong> There is no single tree rooted at <code>/</code> with disks mounted into its directories. Fudge calls each separate tree of files a <strong>volume</strong>, and a path begins with the volume's name and a colon, such as <code>initrd:bin/ls</code> or <code>mem:background</code>. Behind each volume is the service that holds its files, and mounting a disk partition starts a new service, which appears as a new volume.</li>
-<li><strong>No fork and exec.</strong> A program is started by spawning it as a new task. Nothing is copied from the task that started it.</li>
-<li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
-</ul>
+        <ul>
+          <li><strong>No POSIX and no libc.</strong> Fudge is written in strict C89, and every program is built on Fudge's own libraries. Commands are tasks, and they cooperate by sending each other messages.</li>
+          <li><strong>No users and groups.</strong> There is no root, no login and no user accounts. Whoever runs the machine owns all of it, and every task acts with the same rights: any task can load or unload a kernel module, map any file, or send a message to any other task. This is by design. Fudge is a system to explore and to shape, and nothing is hidden from the programs you run on it.</li>
+          <li><strong>File permissions are ignored.</strong> A file has a name, a type and a size, and nothing more. There are no read, write or execute bits and no owners, so any task can read, write or run any file.</li>
+          <li><strong>Options and paths are kept apart.</strong> Every word that starts with <code>-</code> is an option, and it always takes a value, as in <code>tail -n 2</code>. Every word without a <code>-</code> is a file path. There are no single-letter flags to bundle together and no <code>--</code> to end them. An option can be shortened as long as it stays unambiguous, and <code>-help</code> lists the options a program understands.</li>
+          <li><strong>No malloc and no shared libraries.</strong> There is no heap, and every program is linked statically. <a href="#memory">Memory</a> above explains what Fudge does instead.</li>
+          <li><strong>Paths start with a volume.</strong> There is no single tree rooted at <code>/</code> with disks mounted into its directories. Fudge calls each separate tree of files a <strong>volume</strong>, and a path begins with the volume's name and a colon, such as <code>initrd:bin/ls</code> or <code>mem:background</code>. Behind each volume is the service that holds its files, and mounting a disk partition starts a new service, which appears as a new volume.</li>
+          <li><strong>No fork and exec.</strong> A program is started by spawning it as a new task. Nothing is copied from the task that started it.</li>
+          <li><strong>No environment variables.</strong> A program gets its settings as options, delivered in a message when it starts. Even the current directory arrives this way, as the <code>pwd</code> option.</li>
+        </ul>
 
-<h2>Where it runs</h2>
+        <h2>Where it runs</h2>
 
-<p>Fudge runs on seven architectures: x86, x86_64, aarch64, arm, riscv32, riscv64 and m68k. The easiest way to try it is in the QEMU emulator, as <a href="install.html">Install and run</a> shows. It also boots under UEFI on real hardware.</p>
+        <p>Fudge runs on seven architectures: x86, x86_64, aarch64, arm, riscv32, riscv64 and m68k. The easiest way to try it is in the QEMU emulator, as <a href="install.html">Install and run</a> shows. It also boots under UEFI on real hardware.</p>
 
-<h2>Where it is going</h2>
+        <h2>Where it is going</h2>
 
-<p>Fudge is not meant to stay a curiosity. The goal is an operating system you can use every day, for browsing, writing, chatting and playing, on real hardware across many platforms.</p>
+        <p>Fudge is not meant to stay a curiosity. The goal is an operating system you can use every day, for browsing, writing, chatting and playing, on real hardware across many platforms.</p>
 
-<h2>About this documentation</h2>
+        <h2>About this documentation</h2>
 
-<p>The chapters are written to be read in order, but each one also stands on its own. Fudge is open source under the MIT license, and its source is on <a href="https://github.com/jezze/fudge">GitHub</a>. When this documentation and the code disagree, the code is right.</p>
+        <p>The chapters are written to be read in order, but each one also stands on its own. Fudge is open source under the MIT license, and its source is on <a href="https://github.com/jezze/fudge">GitHub</a>. When this documentation and the code disagree, the code is right.</p>
 
-<nav class="doc-pager" aria-label="Chapter navigation">
-<a href="./"><span class="mono-label">Back to</span>Contents</a>
-<a href="install.html"><span class="mono-label">Next</span>Install and run</a>
-</nav>
+        <nav class="doc-pager" aria-label="Chapter navigation">
+          <a href="./"><span class="mono-label">Back to</span>Contents</a>
+          <a href="install.html"><span class="mono-label">Next</span>Install and run</a>
+        </nav>
 
-</main>
+      </main>
 
-</div>
+    </div>
 
-<footer class="site-footer wrap">
-<span>Fudge is MIT licensed.</span>
-<a href="https://github.com/jezze/fudge">github.com/jezze/fudge</a>
-</footer>
+    <footer class="site-footer wrap">
+      <span>Fudge is MIT licensed.</span>
+      <a href="https://github.com/jezze/fudge">github.com/jezze/fudge</a>
+    </footer>
 
-</body>
+  </body>
 </html>
