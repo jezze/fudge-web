@@ -46,6 +46,20 @@
 
 <p>This makes concurrency a natural part of every program. There is no main loop to write and no threads or locks to manage: several programs run side by side, each handling its own messages. Compared with the asynchronous programming models of file-centric operating systems, the code stays plain and sequential.</p>
 
+<h3>Two kinds of message</h3>
+
+<p>Messages come in two kinds. <strong>Control messages</strong> are short, at most 256 bytes, and carry requests, replies and events: open this path, here is the answer, a key was pressed. The kernel copies them into one of a small, fixed number of slots in the receiver's mailbox.</p>
+
+<p><strong>Data messages</strong> carry the content itself, such as the contents of a file or the text flowing through a pipe. A data message can be up to a full page of 4 KiB, and it does not use a slot. It travels in a page.</p>
+
+<h3>Pages are passed, not copied</h3>
+
+<p>The kernel keeps a pool of pages for data messages, and each page has one owner at a time. A task takes a page from the pool, writes its data into it, and sends it. Sending does not copy the data. The kernel makes the receiver the new owner, and the receiver reads the data where it already lies. A page sits at the same address in every task, so the data needs no translating on the way.</p>
+
+<p>Reading a file works the same way in the other direction. The reader lends an empty page to the service that holds the file. The service writes the file's contents straight into that page and hands it back as its reply. No copy of the data is made in the kernel along the way.</p>
+
+<p>A task can hold only a few pages at once, so one busy program cannot drain the pool. If no page is free, the task waits until one is given back. When a task exits, the pages it owned return to the pool.</p>
+
 <h2>A kernel that stays out of the way</h2>
 
 <p>Fudge keeps as little state as possible inside the kernel, because state is where complexity hides. The kernel shares the machine between tasks and delivers their messages. Most other decisions are left to programs.</p>
