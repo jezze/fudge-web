@@ -35,7 +35,8 @@ body {
 }
 
 a {
-    color: var(--text);
+    color: var(--accent);
+    text-decoration: none;
 }
 
 a:hover {
@@ -101,7 +102,7 @@ p {
     font-family: var(--display);
     font-weight: 700;
     font-size: 22px;
-    text-decoration: none;
+    color: var(--text);
 }
 
 .logo::before {
@@ -120,7 +121,11 @@ p {
 }
 
 .site-nav a {
-    text-decoration: none;
+    color: var(--text);
+}
+
+.site-nav a:hover {
+    color: var(--accent-soft);
 }
 
 /* Buttons */
@@ -139,7 +144,7 @@ p {
     min-height: 48px;
     padding: 0 24px;
     font-weight: 600;
-    text-decoration: none;
+    color: var(--text);
     border: 2px solid var(--text);
 }
 
@@ -348,7 +353,6 @@ p {
     margin-top: 4px;
     font-weight: 600;
     font-size: 15px;
-    color: var(--accent);
 }
 
 .feature-more::after {
@@ -448,7 +452,6 @@ p {
     padding: 6px 0 6px 12px;
     border-left: 2px solid var(--line-strong);
     color: var(--text-soft);
-    text-decoration: none;
 }
 
 .doc-nav a:hover {
@@ -521,17 +524,6 @@ p {
     color: var(--accent-soft);
 }
 
-/* Underlined links share one colour and hover */
-.doc a,
-.site-footer a {
-    color: var(--accent);
-}
-
-.doc a:hover,
-.site-footer a:hover {
-    color: var(--accent-soft);
-}
-
 .doc .lead {
     font-size: 20px;
     color: var(--text);
@@ -545,15 +537,6 @@ p {
     margin-top: 56px;
     padding-top: 24px;
     border-top: 1px solid var(--line);
-}
-
-.doc-pager a {
-    text-decoration: none;
-    color: var(--accent-soft);
-}
-
-.doc-pager a:hover {
-    color: var(--text);
 }
 
 .doc-pager .mono-label {
@@ -575,7 +558,6 @@ p {
     padding: 20px 24px;
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    text-decoration: none;
     color: var(--text);
 }
 
