@@ -11,6 +11,7 @@
     --text-muted: #8b929e;
     --accent: #e2725b;
     --accent-soft: #f0a592;
+    --code: #8ec5ff;
     --max: 1120px;
     --display: "Space Grotesk", system-ui, sans-serif;
     --body: Inter, system-ui, sans-serif;
@@ -383,7 +384,7 @@ p {
 
 .example-text code {
     font-size: 15px;
-    color: var(--accent-soft);
+    color: var(--code);
 }
 
 .code {
@@ -400,7 +401,7 @@ p {
 }
 
 .code .k { color: #f0a592; }
-.code .f { color: #8ec5ff; }
+.code .f { color: var(--code); }
 .code .c { color: #e6c98a; }
 .code .p { color: #8b929e; }
 .code .m { color: #b3b9c4; }
@@ -521,7 +522,7 @@ p {
 
 .doc code {
     font-size: 15px;
-    color: var(--accent-soft);
+    color: var(--code);
 }
 
 .doc .lead {
