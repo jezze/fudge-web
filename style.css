@@ -2,13 +2,13 @@
 
 :root {
     --bg: #111;
-    --band: #112;
+    --band: #222;
     --surface: #122;
     --line-strong: #334;
     --text: #eee;
     --text-soft: #bbc;
     --text-muted: #899;
-    --accent: #d75;
+    --accent: #e86;
     --code: #8cf;
     --max: 1120px;
     --display: "Space Grotesk", system-ui, sans-serif;
