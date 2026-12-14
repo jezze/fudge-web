@@ -4,7 +4,7 @@
     --bg: #141414;
     --band: #181818;
     --surface: #102020;
-    --line-strong: #303040;
+    --line: #404040;
     --text: #e0e0e0;
     --text-soft: #b0b0c0;
     --text-muted: #809090;
@@ -72,8 +72,8 @@ p {
 
 .band {
     background: var(--band);
-    border-top: 1px solid var(--line-strong);
-    border-bottom: 1px solid var(--line-strong);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
 .mono-label {
@@ -163,7 +163,7 @@ p {
 }
 
 .button-quiet {
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
 }
 
 /* Hero */
@@ -245,7 +245,7 @@ p {
 
 .archs li {
     padding: 8px 14px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     background: var(--bg);
 }
 
@@ -311,7 +311,7 @@ p {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     background: #202030;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
 }
 
 /* Features */
@@ -391,7 +391,7 @@ p {
     margin: 0;
     padding: 24px;
     background: var(--bg);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     overflow-x: auto;
     font-size: 14px;
     line-height: 1.55;
@@ -449,7 +449,7 @@ p {
 .doc-nav a {
     display: block;
     padding: 6px 0 6px 12px;
-    border-left: 2px solid var(--line-strong);
+    border-left: 2px solid var(--line);
     color: var(--text-soft);
 }
 
@@ -535,7 +535,7 @@ p {
     gap: 12px;
     margin-top: 56px;
     padding-top: 24px;
-    border-top: 1px solid var(--line-strong);
+    border-top: 1px solid var(--line);
 }
 
 .doc-pager .mono-label {
@@ -556,7 +556,7 @@ p {
     align-items: baseline;
     padding: 20px 24px;
     background: var(--surface);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     color: var(--text);
 }
 
@@ -609,7 +609,7 @@ p {
     z-index: 1;
     margin: 32px 0 8px;
     padding: 12px 0 14px;
-    border-bottom: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
     background: var(--bg);
 }
 
@@ -653,7 +653,7 @@ p {
     align-items: center;
     min-height: 40px;
     padding: 0 14px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     font-family: var(--mono);
     font-size: 14px;
     color: var(--text-soft);
@@ -728,7 +728,7 @@ p {
     padding: 10px 12px;
     text-align: left;
     vertical-align: top;
-    border-bottom: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line);
 }
 
 .program-table th {
