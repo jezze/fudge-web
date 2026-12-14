@@ -1,15 +1,15 @@
 /* Fudge website */
 
 :root {
-    --bg: #0c0e12;
-    --band: #13161b;
-    --surface: #191c22;
-    --line-strong: #2e333c;
-    --text: #eceef2;
-    --text-soft: #b3b9c4;
-    --text-muted: #8b929e;
-    --accent: #e2725b;
-    --code: #8ec5ff;
+    --bg: #111;
+    --band: #112;
+    --surface: #122;
+    --line-strong: #334;
+    --text: #eee;
+    --text-soft: #bbc;
+    --text-muted: #899;
+    --accent: #d75;
+    --code: #8cf;
     --max: 1120px;
     --display: "Space Grotesk", system-ui, sans-serif;
     --body: Inter, system-ui, sans-serif;
@@ -310,7 +310,7 @@ p {
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    background: #1b2433;
+    background: #223;
     border: 1px solid var(--line-strong);
 }
 
@@ -395,14 +395,14 @@ p {
     overflow-x: auto;
     font-size: 14px;
     line-height: 1.55;
-    color: #e9ebef;
+    color: var(--text);
 }
 
 .code .k { color: var(--accent); }
 .code .f { color: var(--code); }
-.code .c { color: #e6c98a; }
-.code .p { color: #8b929e; }
-.code .m { color: #b3b9c4; }
+.code .c { color: #ec8; }
+.code .p { color: var(--text-muted); }
+.code .m { color: var(--text-soft); }
 
 /* Footer */
 
