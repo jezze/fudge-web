@@ -465,6 +465,11 @@ p {
     margin: 48px 0 16px;
 }
 
+.doc h2[id],
+.doc h3[id] {
+    scroll-margin-top: 180px;
+}
+
 .doc p,
 .doc li {
     color: var(--text-soft);

@@ -138,7 +138,7 @@
     ghcr.io/jezze/fudge-toolchains \
     sh -c &quot;make m68k-amiga &amp;&amp; make&quot;</code></pre>
 
-<p>The <code>--user</code> option runs the build as you, so the files it creates belong to you and not to root. When it finishes, the container is removed and the kernel and ramdisk are in your source tree. Skip ahead to <a href="#run">Run it</a>.</p>
+<p>The <code>--user</code> option runs the build as you, so the files it creates belong to you and not to root. When it finishes, the container is removed and the kernel and ramdisk are in your source tree. To start it, see <a href="install.html#vmctrl">Run with vmctrl</a>.</p>
 
 <h2>Build with your own cross compiler</h2>
 
@@ -278,30 +278,7 @@ EOF
 
 <h2 id="run">Run it</h2>
 
-<p>Fudge comes with a script called <code>vmctrl</code> that starts it in QEMU. Run it on your own machine, from the top of the source tree, with QEMU installed:</p>
-
-<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> ./vmctrl run</code></pre>
-<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> make fudge.iso
-<span class="p">$</span> ./vmctrl run -i fudge.iso</code></pre>
-<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> make fudge.iso
-<span class="p">$</span> ./vmctrl run -x x86_64 -i fudge.iso</code></pre>
-<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> ./vmctrl run -x aarch64</code></pre>
-<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> ./vmctrl run -x arm</code></pre>
-<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> ./vmctrl run -x riscv32</code></pre>
-<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> ./vmctrl run -x riscv64</code></pre>
-<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> ./vmctrl run -x m68k</code></pre>
-
-<p data-target="x86-mboot">QEMU loads the kernel and ramdisk directly.</p>
-<p data-target="x86-mboot2">QEMU can not load a multiboot2 kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than with Docker, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
-<p data-target="x86_64-mboot2">QEMU can not load a 64-bit kernel directly, so you boot it from an ISO. Run <code>make fudge.iso</code> on your own machine rather than with Docker, since it needs <code>grub-mkrescue</code>. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</p>
-<p data-target="aarch64-virt">QEMU's window shows the desktop, and the shell and kernel messages are on the serial port.</p>
-<p data-target="arm-integratorcp">The shell is in your terminal, and kernel messages go to the second serial port in QEMU's window.</p>
-<p data-target="riscv32-virt">If QEMU says it can not find the RISC-V BIOS, your distribution left out <code>opensbi-riscv32-generic-fw_dynamic.bin</code>. Take it from <code>pc-bios/</code> in QEMU's source for your version and put it in QEMU's data directory, usually <code>/usr/share/qemu</code>.</p>
-<p data-target="riscv64-virt">QEMU's window shows the desktop, and the shell and kernel messages share the serial port.</p>
-<p data-target="m68k-m68kvirt">QEMU's window shows the desktop, and the shell and kernel messages share the serial port.</p>
-<p data-target="m68k-amiga">This target does not run in QEMU. Copy <code>fudgeboot</code> to the Amiga and run it from an AmigaOS or AROS shell. So far it has been tested in the FS-UAE emulator as an A4000/040; <code>README.m68k.md</code> has the settings and explains how to make a disk the Amiga can boot from.</p>
-
-<p>To give Fudge a network connection, add <code>-N</code>. <code>./vmctrl help</code> lists every other option.</p>
+<p>To start your build in QEMU, see <a href="install.html#vmctrl">Run with vmctrl</a> in the Install and run chapter.</p>
 
 <nav class="doc-pager" aria-label="Chapter navigation">
 <a href="install.html"><span class="mono-label">Previous</span>Install and run</a>

@@ -36,7 +36,7 @@
 
 <p class="lead">The quickest way to try Fudge is to download a ready-made release. You don't need to build anything.</p>
 
-<p>This chapter shows how to run a release in the QEMU emulator, put it on a USB stick or CD, and add it to the GRUB boot menu of a computer you already have. It covers PCs. Releases for the other architectures are covered in <a href="#other">Other architectures</a> at the end.</p>
+<p>This chapter shows how to run a release in the QEMU emulator, put it on a USB stick or CD, and add it to the GRUB boot menu of a computer you already have. It covers PCs. Releases for the other architectures, and builds of your own, are covered in <a href="#vmctrl">Run with vmctrl</a> at the end.</p>
 
 <div class="picker">
 <fieldset class="target-picker">
@@ -170,9 +170,39 @@
 
 <p>On Fedora the command is <code>grub2-mkconfig</code> and the file is <code>/boot/grub2/grub.cfg</code>. Restart the computer and choose <strong>Fudge</strong> in the boot menu.</p>
 
-<h2 id="other">Other architectures</h2>
+<h2 id="vmctrl">Run with vmctrl</h2>
 
-<p>Releases also have archives for aarch64, arm, riscv32, riscv64 and m68k. They run in QEMU with the <code>vmctrl</code> script from Fudge's source, without building anything: unpack the release into the source tree and run it. For riscv64:</p>
+<p>Fudge's source comes with a script called <code>vmctrl</code> that starts Fudge in QEMU on every architecture. Use it to run a build of your own (see <a href="building.html">Building</a>), or a release for an architecture other than x86. Run it on your own machine, from the top of the source tree, with QEMU installed.</p>
+
+<div class="table-wrap">
+<table class="program-table">
+<thead><tr><th scope="col">Target</th><th scope="col">Command</th></tr></thead>
+<tbody>
+<tr><td><code>x86-mboot</code></td><td><code>./vmctrl run</code></td></tr>
+<tr><td><code>x86-mboot2</code></td><td><code>make fudge.iso</code><br><code>./vmctrl run -i fudge.iso</code></td></tr>
+<tr><td><code>x86_64-mboot2</code></td><td><code>make fudge.iso</code><br><code>./vmctrl run -x x86_64 -i fudge.iso</code></td></tr>
+<tr><td><code>aarch64-virt</code></td><td><code>./vmctrl run -x aarch64</code></td></tr>
+<tr><td><code>arm-integratorcp</code></td><td><code>./vmctrl run -x arm</code></td></tr>
+<tr><td><code>riscv32-virt</code></td><td><code>./vmctrl run -x riscv32</code></td></tr>
+<tr><td><code>riscv64-virt</code></td><td><code>./vmctrl run -x riscv64</code></td></tr>
+<tr><td><code>m68k-m68kvirt</code></td><td><code>./vmctrl run -x m68k</code></td></tr>
+<tr><td><code>m68k-amiga</code></td><td>Runs on an Amiga, not in QEMU</td></tr>
+</tbody>
+</table>
+</div>
+
+<ul>
+<li><strong>x86-mboot2 and x86_64-mboot2</strong> boot from an ISO, so run <code>make fudge.iso</code> first. It needs <code>grub-mkrescue</code>, so if you build with Docker, run it on your own machine. Add <code>-u</code> to boot through UEFI firmware instead of the BIOS.</li>
+<li><strong>arm-integratorcp</strong> has its shell in your terminal, and kernel messages go to the second serial port in QEMU's window.</li>
+<li><strong>riscv32-virt</strong>: if QEMU says it can not find the RISC-V BIOS, your distribution left out <code>opensbi-riscv32-generic-fw_dynamic.bin</code>. Take it from <code>pc-bios/</code> in QEMU's source for your version and put it in QEMU's data directory, usually <code>/usr/share/qemu</code>.</li>
+<li><strong>m68k-amiga</strong> does not run in QEMU. Copy <code>fudgeboot</code> to the Amiga and run it from an AmigaOS or AROS shell. So far it has been tested in the FS-UAE emulator as an A4000/040; <code>README.m68k.md</code> has the settings and explains how to make a disk the Amiga can boot from.</li>
+</ul>
+
+<p>To give Fudge a network connection, add <code>-N</code>. <code>./vmctrl help</code> lists every other option.</p>
+
+<h3 id="other">Running a release for another architecture</h3>
+
+<p>Releases also have archives for aarch64, arm, riscv32, riscv64 and m68k. To run one, unpack it into the source tree and use the command above; there is nothing to build. For riscv64:</p>
 
 <pre class="code shell"><code><span class="p">$</span> git clone --branch v0.0.1-rc1 https://github.com/jezze/fudge.git
 <span class="p">$</span> cd fudge
@@ -180,7 +210,7 @@
 <span class="p">$</span> tar -xzf fudge-v0.0.1-rc1-riscv64-virt.tar.gz
 <span class="p">$</span> ./vmctrl run -x riscv64</code></pre>
 
-<p>Check out the source at the same version as the release, as the <code>--branch</code> option does here, since <code>vmctrl</code> reads some memory addresses from the source. For the others, use the archive and the <code>vmctrl</code> command for that target from <a href="building.html#run">Building</a>. The <code>m68k-amiga</code> archive also has <code>fudgeboot</code>, which starts Fudge on an Amiga; see <code>README.m68k.md</code> in the source.</p>
+<p>Check out the source at the same version as the release, as the <code>--branch</code> option does here, since <code>vmctrl</code> reads some memory addresses from the source.</p>
 
 <nav class="doc-pager" aria-label="Chapter navigation">
 <a href="introduction.html"><span class="mono-label">Previous</span>Introduction</a>
