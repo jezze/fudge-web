@@ -521,12 +521,15 @@ p {
     color: var(--accent-soft);
 }
 
-.doc a {
-    color: var(--accent-soft);
+/* Underlined links share one colour and hover */
+.doc a,
+.site-footer a {
+    color: var(--accent);
 }
 
-.doc a:hover {
-    color: var(--text);
+.doc a:hover,
+.site-footer a:hover {
+    color: var(--accent-soft);
 }
 
 .doc .lead {
@@ -546,6 +549,11 @@ p {
 
 .doc-pager a {
     text-decoration: none;
+    color: var(--accent-soft);
+}
+
+.doc-pager a:hover {
+    color: var(--text);
 }
 
 .doc-pager .mono-label {
@@ -754,7 +762,6 @@ p {
 }
 
 .program-table td:first-child a {
-    color: var(--text);
     font-weight: 600;
     white-space: nowrap;
 }
