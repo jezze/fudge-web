@@ -107,7 +107,7 @@ p {
     content: "";
     width: 22px;
     height: 22px;
-    background: var(--accent);
+    background: url("logo.svg") center / contain no-repeat;
 }
 
 .site-nav {
