@@ -265,78 +265,15 @@ EOF
 <pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> make m68k-amiga
 <span class="p">$</span> make</code></pre>
 
-<h2>Switching targets</h2>
+<h2>Cleaning up</h2>
 
-<p>The target you choose is saved in <code>mk/config.mk</code>, so a plain <code>make</code> keeps building the same one. Before you switch to another target, remove the old build:</p>
+<p>To remove everything the build created, run:</p>
 
-<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> make clean
-<span class="p">$</span> make x86-mboot
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> make clean
-<span class="p">$</span> make x86-mboot2
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> make clean
-<span class="p">$</span> make x86_64-mboot2
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> make clean
-<span class="p">$</span> make aarch64-virt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> make clean
-<span class="p">$</span> make arm-integratorcp
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> make clean
-<span class="p">$</span> make riscv32-virt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> make clean
-<span class="p">$</span> make riscv64-virt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> make clean
-<span class="p">$</span> make m68k-m68kvirt
-<span class="p">$</span> make</code></pre>
-<pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> make clean
-<span class="p">$</span> make m68k-amiga
-<span class="p">$</span> make</code></pre>
+<pre class="code shell"><code><span class="p">$</span> make clean</code></pre>
 
-<p>With Docker, run the same steps in one go:</p>
+<p>With Docker, run it inside the image the same way as the build, with <code>sh -c "make clean"</code> at the end.</p>
 
-<pre class="code shell" data-target="x86-mboot"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make x86-mboot &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="x86-mboot2"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make x86-mboot2 &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="x86_64-mboot2"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make x86_64-mboot2 &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="aarch64-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make aarch64-virt &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="arm-integratorcp"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make arm-integratorcp &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="riscv32-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make riscv32-virt &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="riscv64-virt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make riscv64-virt &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="m68k-m68kvirt"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make m68k-m68kvirt &amp;&amp; make&quot;</code></pre>
-<pre class="code shell" data-target="m68k-amiga"><code><span class="p">$</span> docker run --rm -v &quot;$PWD&quot;:/src -w /src \
-    --user &quot;$(id -u):$(id -g)&quot; \
-    ghcr.io/jezze/fudge-toolchains \
-    sh -c &quot;make clean &amp;&amp; make m68k-amiga &amp;&amp; make&quot;</code></pre>
-
-<p><code>make help</code> lists every target.</p>
+<p>You need to do this before you switch to another target. Choosing a target writes it to <code>mk/config.mk</code>, and a plain <code>make</code> keeps building that one, so clean up first and then build again with the new target. <code>make help</code> lists every target.</p>
 
 <h2 id="run">Run it</h2>
 
