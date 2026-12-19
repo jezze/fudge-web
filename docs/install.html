@@ -146,7 +146,7 @@
 
           <p data-target="x86-mboot2 x86_64-mboot2 x86-mboot aarch64-virt riscv32-virt riscv64-virt m68k-m68kvirt">Fudge's shell is also on the serial port, which <code>-serial stdio</code> connects to your terminal.<span data-target="x86-mboot x86-mboot2 x86_64-mboot2"> On Linux, add <code>-enable-kvm</code> to make it much faster.</span></p>
 
-          <p>If you built Fudge yourself, run the command from the top of your source tree.<span data-target="x86-mboot2 x86_64-mboot2"> Make the ISO first with <code>make fudge.iso</code>. It needs <code>grub-mkrescue</code>, so if you build with Docker, run it on your own machine.</span><span data-target="x86-mboot"> Your build already has <code>init</code> at <code>build/initrd/bin/init</code>, so use that path in place of <code>init</code>.</span></p>
+          <p>If you built Fudge yourself, run the command from the top of your source tree.<span data-target="x86-mboot2 x86_64-mboot2"> Make the ISO first with <code>make fudge.iso</code>. It needs <code>grub-mkrescue</code>, so if you build with Docker, run it on your own machine. An ISO you build also carries Fudge's packages, and when Fudge runs from it, it appears as the <code>media:</code> volume, which the Install program copies from.</span><span data-target="x86-mboot"> Your build already has <code>init</code> at <code>build/initrd/bin/init</code>, so use that path in place of <code>init</code>.</span></p>
         </section>
 
         <section data-target="m68k-amiga">

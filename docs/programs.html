@@ -45,7 +45,7 @@
               <tr><td><a href="#shell">Shell</a></td><td>A terminal window for the Fudge shell.</td><td><code>wshell</code></td></tr>
               <tr><td><a href="#file-manager">File Manager</a></td><td>Browse, copy, move and delete files.</td><td><code>wfile</code></td></tr>
               <tr><td><a href="#text-editor">Text Editor</a></td><td>Write and edit plain text files.</td><td><code>wedit</code></td></tr>
-              <tr><td><a href="#image-viewer">Image Viewer</a></td><td>View and rotate PNG images.</td><td><code>wimage</code></td></tr>
+              <tr><td><a href="#image-viewer">Image Viewer</a></td><td>View and rotate images.</td><td><code>wimage</code></td></tr>
               <tr><td><a href="#calculator">Calculator</a></td><td>Add, subtract, multiply and divide.</td><td><code>wcalc</code></td></tr>
               <tr><td><a href="#disk-manager">Disk Manager</a></td><td>Partition disks and create volumes.</td><td><code>wdisk</code></td></tr>
               <tr><td><a href="#system-monitor">System Monitor</a></td><td>See what the system is doing.</td><td><code>wmonitor</code></td></tr>
@@ -75,8 +75,8 @@
             <div><dt>Program</dt><dd><code>wfile</code></dd></div>
           </dl>
           <p>File Manager shows the files on a volume. Pick a volume from the <strong>Volume</strong> menu, type a path into the path box, or use <strong>Up</strong> to go to the parent folder. Open a folder by clicking its icon.</p>
-          <p>Select one or more files to <strong>Copy</strong>, <strong>Cut</strong>, <strong>Paste</strong> or <strong>Delete</strong> them. Each file also has a properties window where you can rename it.</p>
-          <p>Other programs use File Manager when you open or save a file, and the NES, SNES and Game Boy emulators use it to let you pick a game.</p>
+          <p>Select one or more files to <strong>Copy</strong>, <strong>Cut</strong>, <strong>Paste</strong> or <strong>Delete</strong> them. Each file also has a properties window where you can rename it, and which lists what you can do with it, such as <strong>View</strong>, <strong>Edit</strong> or <strong>Play</strong>. Choosing one hands the file to <code>plumb</code>, which starts the right program for it. The rules it follows are in <code>initrd:data/mq/plumb.mq</code>.</p>
+          <p>Other programs use File Manager when you open or save a file. The NES, SNES and Game Boy entries in the Games menu open it on their folder of games, and the game you pick is plumbed to the emulator.</p>
         </section>
         <section id="text-editor" class="program">
           <h2>Text Editor</h2>
@@ -92,7 +92,7 @@
             <div><dt>Open from</dt><dd>Apps → Image Viewer</dd></div>
             <div><dt>Program</dt><dd><code>wimage</code></dd></div>
           </dl>
-          <p>Image Viewer opens PNG images. You can turn an image with <strong>Rotate Left</strong> and <strong>Rotate Right</strong>, then keep the result with <strong>Save</strong> or <strong>Save As</strong>.</p>
+          <p>Image Viewer opens PNG, JPEG, GIF and PCX images, and Fudge's own Toffee images. You can turn an image with <strong>Rotate Left</strong> and <strong>Rotate Right</strong>, then keep the result with <strong>Save</strong> or <strong>Save As</strong>. Images are saved as PNG, so <strong>Save</strong> only works on a PNG file; for other images, <strong>Save As</strong> writes a PNG copy.</p>
         </section>
         <section id="calculator" class="program">
           <h2>Calculator</h2>
@@ -127,7 +127,7 @@
             <div><dt>Open from</dt><dd>Apps → Install</dd></div>
             <div><dt>Program</dt><dd><code>winstall</code></dd></div>
           </dl>
-          <p>Install copies the running Fudge kernel and its ramdisk onto a mounted volume, so the disk can boot it. Choose the volume as the <strong>Target</strong> and start the install.</p>
+          <p>Install copies the Fudge kernel and its ramdisk from the install medium onto a mounted volume, so the disk can boot it. The install medium is <code>fudge.iso</code>, which Fudge finds by its label and shows as the <code>media:</code> volume. Choose the volume to install to as the <strong>Target</strong> and start the install.</p>
           <p>Use Disk Manager first if the disk does not have a volume yet. To boot from the disk, it also needs a boot loader; see <a href="install.html">Install and run</a> and the README for your architecture.</p>
         </section>
         <section id="settings" class="program">

@@ -107,29 +107,40 @@
           <div class="example-text">
             <h2>A program, start to finish</h2>
             <p>This is <code>echo</code>, exactly as it ships with Fudge. There is no main loop to write.</p>
-            <p><code>init</code> binds a handler to each message type it cares about. Data that arrives is sent straight back to whoever sent it. A path is read from disk and forwarded piece by piece.</p>
+            <p><code>init</code> binds a handler to each message type it cares about. Data that arrives is sent straight back to whoever sent it. A path arrives already looked up: if the file was not found, the sender gets an error, and otherwise the file is read and sent back one message at a time.</p>
           </div>
           <pre class="code"><code><span class="p">#include</span> <span class="c">&lt;fudge.h&gt;</span>
 <span class="p">#include</span> <span class="c">&lt;abi.h&gt;</span>
 
-<span class="k">static</span> <span class="k">void</span> <span class="f">output</span>(<span class="k">unsigned</span> <span class="k">int</span> source, <span class="k">struct</span> message *message)
-{
-
-    <span class="f">channel_forward</span>(source, <span class="c">MESSAGE_TYPE_DATA</span>, message);
-
-}
-
 <span class="k">static</span> <span class="k">void</span> <span class="f">ondata</span>(<span class="k">struct</span> message *message)
 {
 
-    <span class="f">output</span>(message-&gt;<span class="m">source</span>, message);
+    <span class="f">channel_forward</span>(message-&gt;<span class="m">source</span>, <span class="c">MESSAGE_TYPE_DATA</span>, message);
 
 }
 
 <span class="k">static</span> <span class="k">void</span> <span class="f">onpath</span>(<span class="k">struct</span> message *message)
 {
 
-    <span class="f">fs_read_each</span>(message-&gt;<span class="m">source</span>, message-&gt;<span class="m">data</span>, output);
+    <span class="k">struct</span> message_path *path = <span class="f">message_validate</span>(<span class="c">MESSAGE_TYPE_PATH</span>, message-&gt;<span class="m">data</span>, message-&gt;<span class="m">length</span>);
+    <span class="k">char</span> data[<span class="c">MESSAGE_SIZE</span>];
+    <span class="k">unsigned</span> <span class="k">int</span> offset;
+    <span class="k">unsigned</span> <span class="k">int</span> count;
+
+    <span class="k">if</span> (!path)
+        <span class="k">return</span>;
+
+    <span class="k">if</span> (!path-&gt;<span class="m">id</span>)
+    {
+
+        <span class="f">channel_notify</span>(message-&gt;<span class="m">source</span>, <span class="c">MESSAGE_NOTIFY_ERROR</span>, <span class="c">"Path not found: %s\n"</span>, path-&gt;<span class="m">path</span>);
+
+        <span class="k">return</span>;
+
+    }
+
+    <span class="k">for</span> (offset = 0; (count = <span class="f">fs_read</span>(path-&gt;<span class="m">target</span>, path-&gt;<span class="m">id</span>, data, <span class="c">MESSAGE_SIZE</span>, offset)); offset += count)
+        <span class="f">channel_send</span>(message-&gt;<span class="m">source</span>, <span class="c">MESSAGE_TYPE_DATA</span>, count, data);
 
 }
 
